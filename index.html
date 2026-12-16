@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spellbook · Python for the lab</title>
+  <meta name="description" content="Learn Python by casting spells. Real Python runs in your browser, with lessons built around biomedical research data.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="Open lessons">☰</button>
+    <div class="brand">
+      <span class="brand-mark">✦</span>
+      <span class="brand-name">Spellbook</span>
+      <span class="brand-sub">Python for the lab</span>
+    </div>
+    <nav class="tabs" aria-label="Views">
+      <button class="tab active" data-view="learn">Lessons</button>
+      <button class="tab" data-view="book">My spells</button>
+      <button class="tab" data-view="sandbox">Sandbox</button>
+    </nav>
+    <div class="stats">
+      <span class="rank" id="rank">Apprentice</span>
+      <span class="xp"><span class="xp-num" id="xp">0</span> XP</span>
+      <span class="py-status loading" id="pyStatus"><span class="shimmer">Summoning Python…</span></span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Lessons">
+      <div id="chapterList"><div class="skeleton" style="height:22rem"></div></div>
+      <p class="sidebar-foot">Progress is saved in this browser only.</p>
+    </aside>
+
+    <main class="main">
+      <!-- Lessons -->
+      <section class="view" id="view-learn">
+        <div id="lessonPane">
+          <div class="skeleton" style="height:4rem"></div>
+          <div class="skeleton" style="height:10rem;margin-top:1rem"></div>
+          <div class="skeleton" style="height:14rem;margin-top:1rem"></div>
+        </div>
+      </section>
+
+      <!-- Spell collection -->
+      <section class="view hidden" id="view-book">
+        <h1 class="view-title">My spells</h1>
+        <p class="muted">Every lesson you finish adds its spell to your book.</p>
+        <div class="card-grid" id="cardGrid"></div>
+      </section>
+
+      <!-- Free practice -->
+      <section class="view hidden" id="view-sandbox">
+        <h1 class="view-title">Sandbox</h1>
+        <p class="muted">Free casting. Anything Python can do runs here, including <code>import numpy</code>.</p>
+        <div class="editor-wrap">
+          <textarea id="sandboxCode" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off">import numpy as np
+
+signal = np.sin(np.linspace(0, 2 * np.pi, 8))
+print(signal.round(2))
+</textarea>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="sandboxRun"><span class="swap">Cast</span></button>
+          <span class="kbd-hint">Ctrl + Enter</span>
+        </div>
+        <pre class="output" id="sandboxOut" aria-live="polite"></pre>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-zone" id="toasts" aria-live="polite"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
