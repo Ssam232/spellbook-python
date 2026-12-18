@@ -28,6 +28,7 @@ CHAPTERS = [
     {"n": 1, "name": "The Apprentice's Grimoire", "blurb": "The words every spell is made of."},
     {"n": 2, "name": "The Adept's Laboratory", "blurb": "Spells that decide, repeat and remember."},
     {"n": 3, "name": "The Mage's Clinic", "blurb": "Reading, fixing and judging real research code."},
+    {"n": 4, "name": "The Researcher's Archive", "blurb": "Loading, sorting and grouping a real dataset, start to finish."},
 ]
 
 LESSONS = [
@@ -260,6 +261,117 @@ assert "n_active" in dir() and int(n_active) == 4, "n_active should be 4. (force
 """,
         hints=["force.mean() and force.max()", "(force > 50).sum() counts how many are True."],
         packages=["numpy"],
+    ),
+    # ---------------- Chapter 4 ----------------
+    dict(
+        id="vigil",
+        chapter=4,
+        spell="Vigil",
+        title="while loops and break",
+        mentor="Some spells don't know in advance how long they'll run. A vigil keeps watch until something happens.",
+        lesson="""<p>A <code>for</code> loop runs once per item. A <code>while</code> loop runs <b>as long as a condition is True</b>:</p>
+<pre>t = 0
+while t < 10:
+    t += 2</pre>
+<p><code>break</code> leaves a loop early, the moment you've found what you were watching for. This is how you find, for example, the first sample where a muscle switches on.</p>""",
+        task="force is a recording in newtons, one sample per ms. Use a loop to find the index of the FIRST sample above 20 N (the onset) and store it in onset. Print it.",
+        starter="force = [1.2, 1.5, 1.1, 4.8, 12.6, 25.3, 40.1, 38.7, 22.0, 3.1]\n\n",
+        solution="force = [1.2, 1.5, 1.1, 4.8, 12.6, 25.3, 40.1, 38.7, 22.0, 3.1]\n\ni = 0\nwhile i < len(force):\n    if force[i] > 20:\n        break\n    i += 1\nonset = i\nprint(onset)\n",
+        check="""assert "onset" in dir() and onset == 5, "onset should be 5: force[5] = 25.3 is the first value above 20."
+assert "5" in __out__, "Print onset too."
+""",
+        hints=["Start a counter at 0 and add 1 each pass.", "Inside the loop: if force[i] > 20: break"],
+    ),
+    dict(
+        id="scrollreader",
+        chapter=4,
+        spell="Scroll Reader",
+        title="Reading a CSV file",
+        mentor="Every experiment ends up as a spreadsheet. The Scroll Reader turns rows of text into data you can cast on.",
+        lesson="""<p>Python's built-in <code>csv</code> module reads comma-separated files. <code>csv.DictReader</code> gives you each row as a dictionary keyed by the header:</p>
+<pre>import csv, io
+text = "id,mass_g\\nR-01,270\\nR-02,410\\n"
+for row in csv.DictReader(io.StringIO(text)):
+    print(row["id"], float(row["mass_g"]))</pre>
+<p>Every value arrives as <b>text</b>, so convert numbers with <code>float()</code> or <code>int()</code>. (With a real file you'd use <code>open("data.csv")</code> instead of <code>io.StringIO</code>.)</p>""",
+        task="Read DATA into a list called rats, one dictionary per row, with mass_g converted to a float. Then print how many rats there are.",
+        starter='import csv, io\n\nDATA = """id,sex,mass_g\nR-01,F,270\nR-02,M,410\nR-03,F,292.5\nR-04,M,398\n"""\n\n',
+        solution='import csv, io\n\nDATA = """id,sex,mass_g\nR-01,F,270\nR-02,M,410\nR-03,F,292.5\nR-04,M,398\n"""\n\nrats = []\nfor row in csv.DictReader(io.StringIO(DATA)):\n    row["mass_g"] = float(row["mass_g"])\n    rats.append(row)\nprint(len(rats))\n',
+        check="""assert "rats" in dir() and isinstance(rats, list) and len(rats) == 4, "rats should be a list of 4 rows."
+assert rats[2]["id"] == "R-03" and rats[2]["sex"] == "F", "Each row should keep its id and sex."
+assert all(isinstance(r["mass_g"], float) for r in rats), "Convert mass_g with float() so you can do maths on it."
+assert "4" in __out__, "Print how many rats there are."
+""",
+        hints=["for row in csv.DictReader(io.StringIO(DATA)):", 'Inside the loop: row["mass_g"] = float(row["mass_g"]), then rats.append(row)'],
+    ),
+    dict(
+        id="ordering",
+        chapter=4,
+        spell="Ordering Charm",
+        title="sorted() with a key",
+        mentor="A list is only useful in the right order. The Ordering Charm sorts anything, by any measure you name.",
+        lesson="""<p><code>sorted(items)</code> returns a new sorted list. To sort dictionaries, tell it <b>what to sort by</b> with <code>key=</code>, usually a tiny one-line function called a <code>lambda</code>:</p>
+<pre>sorted(rats, key=lambda r: r["mass_g"])                # lightest first
+sorted(rats, key=lambda r: r["mass_g"], reverse=True)  # heaviest first</pre>
+<p><code>lambda r: r["mass_g"]</code> means: given a row r, use its mass.</p>""",
+        task="Make heaviest, the rats sorted from heaviest to lightest, then print the id of the heaviest rat.",
+        starter='rats = [\n    {"id": "R-01", "mass_g": 270.0},\n    {"id": "R-02", "mass_g": 410.0},\n    {"id": "R-03", "mass_g": 292.5},\n    {"id": "R-04", "mass_g": 398.0},\n]\n\n',
+        solution='rats = [\n    {"id": "R-01", "mass_g": 270.0},\n    {"id": "R-02", "mass_g": 410.0},\n    {"id": "R-03", "mass_g": 292.5},\n    {"id": "R-04", "mass_g": 398.0},\n]\n\nheaviest = sorted(rats, key=lambda r: r["mass_g"], reverse=True)\nprint(heaviest[0]["id"])\n',
+        check="""assert "heaviest" in dir() and [r["id"] for r in heaviest] == ["R-02", "R-04", "R-03", "R-01"], "heaviest should run R-02, R-04, R-03, R-01."
+assert "R-02" in __out__, "Print the id of the heaviest rat."
+""",
+        hints=['sorted(rats, key=lambda r: r["mass_g"], ...)', "Add reverse=True for heaviest first."],
+    ),
+    dict(
+        id="sortingritual",
+        chapter=4,
+        spell="Sorting Ritual",
+        title="Grouping data and comparing groups",
+        mentor="This is the question your whole thesis asks: do the groups differ? The ritual splits the data, then compares.",
+        lesson="""<p>To compare groups, build a dictionary of lists, one list per group:</p>
+<pre>groups = {}
+for r in rats:
+    groups.setdefault(r["sex"], []).append(r["mass_g"])
+# groups == {"F": [...], "M": [...]}</pre>
+<p><code>setdefault(key, [])</code> gives you the list for that key, making an empty one the first time. Then summarise each group.</p>""",
+        task="Group the rats by sex and store each group's mean mass in a dictionary called means, like {\"F\": ..., \"M\": ...}. Print means.",
+        starter='rats = [\n    {"id": "R-01", "sex": "F", "mass_g": 270.0},\n    {"id": "R-02", "sex": "M", "mass_g": 410.0},\n    {"id": "R-03", "sex": "F", "mass_g": 290.0},\n    {"id": "R-04", "sex": "M", "mass_g": 390.0},\n    {"id": "R-05", "sex": "F", "mass_g": 310.0},\n]\n\n',
+        solution='rats = [\n    {"id": "R-01", "sex": "F", "mass_g": 270.0},\n    {"id": "R-02", "sex": "M", "mass_g": 410.0},\n    {"id": "R-03", "sex": "F", "mass_g": 290.0},\n    {"id": "R-04", "sex": "M", "mass_g": 390.0},\n    {"id": "R-05", "sex": "F", "mass_g": 310.0},\n]\n\ngroups = {}\nfor r in rats:\n    groups.setdefault(r["sex"], []).append(r["mass_g"])\nmeans = {sex: sum(v) / len(v) for sex, v in groups.items()}\nprint(means)\n',
+        check="""assert "means" in dir() and isinstance(means, dict), "Store the result in a dictionary called means."
+assert set(means) == {"F", "M"}, "means should have one key per sex: F and M."
+assert abs(means["F"] - 290.0) < 1e-9 and abs(means["M"] - 400.0) < 1e-9, "Expected F = 290.0 and M = 400.0."
+""",
+        hints=['groups.setdefault(r["sex"], []).append(r["mass_g"])', "Then means[sex] = sum(values) / len(values) for each group."],
+    ),
+    dict(
+        id="familiar",
+        chapter=4,
+        spell="Summon Familiar",
+        title="Classes: your own kind of object",
+        mentor="A familiar carries its own data and knows its own tricks. In Python, that's a class.",
+        lesson="""<p>A <b>class</b> bundles data with the functions that use it (called <b>methods</b>):</p>
+<pre>class Rat:
+    def __init__(self, rat_id, mass_g):
+        self.rat_id = rat_id
+        self.mass_g = mass_g
+
+    def mass_kg(self):
+        return self.mass_g / 1000
+
+r = Rat("R-07", 280)
+r.mass_kg()   # 0.28</pre>
+<p><code>__init__</code> runs when you create one, and <code>self</code> is the object itself.</p>""",
+        task="Write a class Muscle with name and peak_force_n, and a method specific_tension(csa_cm2) that returns peak force divided by cross-sectional area. Make soleus = Muscle(\"soleus\", 2.4) and print soleus.specific_tension(0.08).",
+        starter="# class Muscle:\n#     ...\n\n",
+        solution='class Muscle:\n    def __init__(self, name, peak_force_n):\n        self.name = name\n        self.peak_force_n = peak_force_n\n\n    def specific_tension(self, csa_cm2):\n        return self.peak_force_n / csa_cm2\n\nsoleus = Muscle("soleus", 2.4)\nprint(soleus.specific_tension(0.08))\n',
+        check="""assert "Muscle" in dir(), "Define a class called Muscle."
+_m = Muscle("edl", 3.0)
+assert _m.name == "edl" and _m.peak_force_n == 3.0, "Store name and peak_force_n on self in __init__."
+assert abs(_m.specific_tension(0.1) - 30.0) < 1e-9, "specific_tension(csa) should return peak_force_n / csa."
+assert "soleus" in dir() and abs(soleus.specific_tension(0.08) - 30.0) < 1e-9, "Make soleus = Muscle(\\"soleus\\", 2.4)."
+assert "30" in __out__, "Print soleus.specific_tension(0.08)."
+""",
+        hints=["def __init__(self, name, peak_force_n): then self.name = name ...", "def specific_tension(self, csa_cm2): return self.peak_force_n / csa_cm2"],
     ),
 ]
 
