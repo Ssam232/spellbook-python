@@ -149,6 +149,7 @@
     renderSidebar();
     renderLesson(data.lessons[i], i);
     $("#sidebar").classList.remove("open");
+    $("#menuBtn").setAttribute("aria-expanded", "false");
     showView("learn");
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   }
@@ -355,7 +356,10 @@
   // ---------------- views ----------------
   function showView(name) {
     document.querySelectorAll(".view").forEach((v) => v.classList.toggle("hidden", v.id !== "view-" + name));
-    document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === name));
+    document.querySelectorAll(".tab").forEach((t) => {
+      t.classList.toggle("active", t.dataset.view === name);
+      t.setAttribute("aria-pressed", t.dataset.view === name ? "true" : "false");
+    });
     if (name === "book") renderBook();
   }
 
@@ -400,7 +404,10 @@
       if (b) openLesson(b.dataset.id);
     });
     document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => showView(t.dataset.view)));
-    $("#menuBtn").addEventListener("click", () => $("#sidebar").classList.toggle("open"));
+    $("#menuBtn").addEventListener("click", () => {
+      const open = $("#sidebar").classList.toggle("open");
+      $("#menuBtn").setAttribute("aria-expanded", open ? "true" : "false");
+    });
     wireSandbox();
     const fromHash = location.hash.slice(1);
     const start = (fromHash && lessonIndex(fromHash) >= 0 && isUnlocked(lessonIndex(fromHash))) ? fromHash
