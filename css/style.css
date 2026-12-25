@@ -76,7 +76,7 @@ button { font: inherit; color: inherit; }
 @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
 
 /* ---------- layout ---------- */
-.layout { display: grid; grid-template-columns: 290px 1fr; min-height: calc(100% - 56px); }
+.layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: calc(100% - 56px); }
 .sidebar {
   border-right: 1px solid var(--line); padding: 1rem;
   position: sticky; top: 56px; height: calc(100vh - 56px); overflow: auto;
@@ -155,12 +155,12 @@ button { font: inherit; color: inherit; }
 .kbd-hint { color: var(--muted); font-size: .8rem; margin-left: auto; }
 
 .output {
-  min-height: 3.5rem; margin: 0; white-space: pre-wrap; word-break: break-word;
+  min-height: 3.5rem; margin: 0; white-space: pre; overflow-x: auto; /* tables keep their columns; scroll sideways on a phone */
   background: #0c0a16; border: 1px dashed var(--line); border-radius: var(--radius);
   padding: .8rem 1rem; color: #d7d0ff; font-size: .9rem;
 }
 .output:empty::before { content: "The output scroll is empty."; color: var(--muted); font-style: italic; }
-.output .err { color: var(--red); }
+.output .err { color: var(--red); white-space: pre-wrap; word-break: break-word; }
 
 .result { display: flex; align-items: center; gap: .75rem; margin-top: .9rem; padding: .8rem 1rem; border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); }
 .result.pass { border-color: #5be49b66; background: #5be49b14; }
@@ -208,7 +208,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- small screens ---------- */
 @media (max-width: 860px) {
-  .layout { grid-template-columns: 1fr; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
   .menu-btn { display: block; }
   .brand-sub { display: none; }
   .tabs { margin-left: 0; }

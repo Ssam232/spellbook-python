@@ -4,6 +4,7 @@
   const STORE_KEY = "spellbook.v1";
   const XP_PER_SPELL = 100;
   const FIRST_TRY_BONUS = 50;
+  const REVEAL_AFTER = 3; // misses before "Show an answer"; staged projects set their own reveal_after
   const RANKS = [
     [0, "Apprentice"], [300, "Adept"], [700, "Mage"], [1100, "Archmage"],
   ];
@@ -186,6 +187,8 @@
       <div class="hint-box" id="hintBox"></div>`;
 
     const ta = $("#code");
+    // open tall enough to show the whole starting spell, up to most of the screen
+    if (ta.scrollHeight > ta.clientHeight) ta.style.height = Math.min(ta.scrollHeight + 4, innerHeight * 0.7) + "px";
     wireEditor(ta, () => cast(l, i));
     ta.addEventListener("input", () => { state.code[l.id] = ta.value; save(); });
     $("#cast").onclick = () => cast(l, i);
@@ -203,7 +206,7 @@
       ta.value = l.solution; state.code[l.id] = ta.value; save();
       toast("Here's one answer. Read it line by line, then cast it.");
     };
-    if ((state.misses[l.id] || 0) >= 3 && !done) $("#reveal").classList.remove("hidden");
+    if ((state.misses[l.id] || 0) >= (l.reveal_after || REVEAL_AFTER) && !done) $("#reveal").classList.remove("hidden");
     if (done) wireNext(i);
   }
 
@@ -247,12 +250,13 @@
       setTimeout(() => swapText(label, "Cast"), 1400);
       const first = !state.done[l.id];
       if (first) {
-        const bonus = (state.misses[l.id] || 0) === 0 ? FIRST_TRY_BONUS : 0;
+        // staged projects are meant to be cast many times, so only running out of misses costs the bonus
+        const bonus = (state.misses[l.id] || 0) < (l.reveal_after || 1) ? FIRST_TRY_BONUS : 0;
         state.done[l.id] = true;
         const before = rankFor(state.xp);
         setXP(state.xp + XP_PER_SPELL + bonus, true);
         save();
-        toast(`+${XP_PER_SPELL + bonus} XP${bonus ? " (first-try bonus)" : ""}`);
+        toast(`+${XP_PER_SPELL + bonus} XP${bonus ? (l.reveal_after ? " (no-peeking bonus)" : " (first-try bonus)") : ""}`);
         if (rankFor(state.xp) !== before) toast(`New rank: ${rankFor(state.xp)}!`, 3600);
         renderSidebar();
         const chDone = data.lessons.filter((x) => x.chapter === l.chapter).every((x) => state.done[x.id]);
@@ -269,7 +273,7 @@
       swapText(label, "Cast");
       state.misses[l.id] = (state.misses[l.id] || 0) + 1;
       save();
-      if (state.misses[l.id] >= 3) $("#reveal").classList.remove("hidden");
+      if (state.misses[l.id] >= (l.reveal_after || REVEAL_AFTER)) $("#reveal").classList.remove("hidden");
       showFail(res.error ? "The spell backfired. Read the last line of the red text: it says what went wrong." : res.message);
     }
   }
