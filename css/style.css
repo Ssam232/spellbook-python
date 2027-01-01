@@ -131,12 +131,15 @@ button { font: inherit; color: inherit; }
 .task { margin: 1rem 0; padding: .85rem 1rem; border-radius: var(--radius); border: 1px solid #f4c95d55; background: #f4c95d12; }
 .task b { color: var(--gold); }
 
+.file { margin: 0 0 .5rem; }
+.file summary { cursor: pointer; padding: .6rem 0; font-family: var(--mono); color: var(--gold-2); }
+.file pre { margin: 0; max-height: 40vh; overflow: auto; background: #0c0a16; border: 1px solid var(--line); border-radius: 10px; padding: .75rem 1rem; }
 .editor-wrap { position: relative; }
 .editor {
   width: 100%; min-height: 220px; resize: vertical;
   background: #0c0a16; color: #e9e4ff; caret-color: var(--gold);
   border: 1px solid var(--line); border-radius: var(--radius);
-  padding: .9rem 1rem; font-size: .95rem; line-height: 1.5; tab-size: 4;
+  padding: .9rem 1rem; font-size: 1rem; line-height: 1.5; tab-size: 4;
   outline: none; transition: border-color var(--fast);
 }
 .editor:focus { border-color: var(--violet); }
@@ -163,6 +166,7 @@ button { font: inherit; color: inherit; }
   padding: .8rem 1rem; color: #d7d0ff; font-size: .9rem;
 }
 .output:empty::before { content: "The output scroll is empty."; color: var(--muted); font-style: italic; }
+.output img { display: block; max-width: 100%; height: auto; margin-top: .75rem; border-radius: 8px; }
 .output .err { color: var(--red); white-space: pre-wrap; word-break: break-word; }
 
 .result { display: flex; align-items: center; gap: .75rem; margin-top: .9rem; padding: .8rem 1rem; border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); }
