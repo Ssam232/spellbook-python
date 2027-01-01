@@ -9,6 +9,8 @@ The lessons are built around the kind of work biomedical engineers actually do: 
 1. **The Apprentice's Grimoire:** `print`, variables, f-strings, lists
 2. **The Adept's Laboratory:** `if`/`else`, loops, functions, dictionaries
 3. **The Mage's Clinic:** errors and `try`/`except`, code review, NumPy
+4. **The Researcher's Archive:** `while` loops, CSV files, sorting, grouping, classes
+5. **The Loremaster's Ledger:** pandas tables, filtering, new columns, missing values, `groupby`, repeated trials, `merge`, and a project from raw files to a results table
 
 Finish a spell to unlock the next, earn XP, climb the ranks and collect spell cards. A free-form Sandbox runs any Python you like. Progress is saved in your own browser.
 
