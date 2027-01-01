@@ -33,16 +33,17 @@
    "spell": "Lumos",
    "title": "print(): your first incantation",
    "mentor": "Every mage starts by making light. In Python, you speak to the world with print().",
-   "lesson": "<p>A spell is just words a computer obeys. The most basic one is <code>print()</code>: whatever you put inside the brackets appears in the output scroll.</p>\n<pre>print(\"Hello, lab!\")</pre>\n<p>Text goes inside quotes. Quotes tell Python <b>this is words, not a command</b>. Numbers don't need quotes: <code>print(42)</code>.</p>",
+   "lesson": "<p>A spell is just words a computer obeys. The most basic one is <code>print()</code>: whatever you put inside the brackets appears in the output scroll.</p>\n<pre>print(\"Hello, lab!\")</pre>\n<p>Text goes inside quotes. Quotes tell Python <b>this is words, not a command</b>. Numbers don't need quotes: <code>print(42)</code>.</p>\n<p>A line that starts with <code>#</code> is a note to yourself. Python skips it.</p>",
    "task": "Cast the light spell: print the word Lumos.",
-   "starter": "# Write your spell below, then press Cast (or Ctrl+Enter)\n",
+   "starter": "# Write your spell on the line below, then press Cast\n",
    "solution": "print(\"Lumos\")\n",
-   "check": "assert \"Lumos\" in __out__, \"The scroll is still dark. Try print(\\\"Lumos\\\") with the quotes.\"",
+   "check": "if \"Lumos\" not in __out__:\n    if \"lumos\" in __out__.lower():\n        miss(\"So close. Python treats Lumos and lumos as two different words, so match the capitals.\")\n    if __out__.strip():\n        miss(\"Something appeared, but the word should be Lumos.\")\n    miss(\"The scroll is still dark. Use print with brackets, and put the word in quotes.\")\n",
    "hints": [
     "Put the word inside quotes.",
     "It looks like: print(\"...\")"
    ],
-   "packages": []
+   "packages": [],
+   "files": {}
   },
   {
    "id": "reagents",
@@ -54,12 +55,13 @@
    "task": "Make three variables: heart_rate set to the whole number 72, temp_c set to 37.2, and subject set to the text \"R-07\". Then print heart_rate.",
    "starter": "# Label your flasks\n",
    "solution": "heart_rate = 72\ntemp_c = 37.2\nsubject = \"R-07\"\nprint(heart_rate)\n",
-   "check": "assert \"heart_rate\" in dir(), \"I can't find a flask labelled heart_rate.\"\nassert heart_rate == 72 and type(heart_rate) is int, \"heart_rate should be the whole number 72 (no quotes, no decimal).\"\nassert \"temp_c\" in dir() and temp_c == 37.2, \"temp_c should be 37.2.\"\nassert \"subject\" in dir() and subject == \"R-07\", 'subject should be the text \"R-07\", in quotes.'\nassert \"72\" in __out__, \"Now print(heart_rate) so it shows in the scroll.\"\n",
+   "check": "number(\"heart_rate\", 72, \"heart_rate should be 72.\")\nif not isinstance(heart_rate, int):\n    miss(\"heart_rate should be a whole number: 72, with no decimal point.\")\nnumber(\"temp_c\", 37.2, \"temp_c should be 37.2.\")\nif have(\"subject\") != \"R-07\":\n    miss('subject should be the text \"R-07\", with the capital R and the dash.')\nprinted(72, \"All three flasks are labelled. Now print heart_rate so it shows in the scroll.\")\n",
    "hints": [
     "Each line looks like name = value.",
     "Text needs quotes, numbers don't."
    ],
-   "packages": []
+   "packages": [],
+   "files": {}
   },
   {
    "id": "runes",
@@ -71,12 +73,13 @@
    "task": "Using the variables given, print exactly: Rat R-07 weighs 0.31 kg",
    "starter": "rat = \"R-07\"\nmass_g = 312.5\n\n# print the sentence with an f-string\n",
    "solution": "rat = \"R-07\"\nmass_g = 312.5\nprint(f\"Rat {rat} weighs {mass_g/1000:.2f} kg\")\n",
-   "check": "assert \"Rat R-07 weighs 0.31 kg\" in __out__, \"Close! The scroll should read exactly: Rat R-07 weighs 0.31 kg\"",
+   "check": "if \"Rat R-07 weighs 0.31 kg\" not in __out__:\n    if \"{\" in __out__:\n        miss(\"The curly brackets were printed as they are. Put an f right before the opening quote.\")\n    if \"312.5\" in __out__ or \"312.50\" in __out__:\n        miss(\"That's still in grams. Divide by 1000 inside the curly brackets.\")\n    if \"0.3125\" in __out__:\n        miss(\"Right number, too many decimals. :.2f inside the curly brackets keeps two.\")\n    miss(\"Not word for word yet. The scroll should read: Rat R-07 weighs 0.31 kg\")\nother = again(\"312.5\", \"456.0\")\nif other and \"0.46\" not in other[\"__out__\"]:\n    miss(\"Right sentence, but it's typed in by hand. Give Python a 456 g rat and it would still say 0.31. Let { } fill in the values.\")\n",
    "hints": [
     "Divide grams by 1000 to get kg.",
     "Use {mass_g/1000:.2f} inside an f-string."
    ],
-   "packages": []
+   "packages": [],
+   "files": {}
   },
   {
    "id": "shelf",
@@ -88,12 +91,13 @@
    "task": "Add the new reading 14.2 to forces, then make peak equal to the largest value in the list and print it.",
    "starter": "forces = [12.1, 13.4, 11.8, 12.9]\n\n",
    "solution": "forces = [12.1, 13.4, 11.8, 12.9]\nforces.append(14.2)\npeak = max(forces)\nprint(peak)\n",
-   "check": "assert len(forces) == 5 and forces[-1] == 14.2, \"forces should end with 14.2. Try forces.append(14.2).\"\nassert \"peak\" in dir() and peak == 14.2, \"peak should be the biggest value. max() finds it.\"\nassert \"14.2\" in __out__, \"Print peak so it shows in the scroll.\"\n",
+   "check": "if len(have(\"forces\")) == 4:\n    miss(\"The shelf still has 4 readings. Add 14.2 to the end with append.\")\nif len(forces) != 5 or forces[-1] != 14.2:\n    miss(f\"forces should be the four old readings and then 14.2. Right now it's {show(forces)}.\")\nnumber(\"peak\", 14.2, \"peak should be the largest reading on the shelf. Which command finds the largest?\")\nprinted(14.2, \"peak is right. Print it so it shows in the scroll.\")\nother = again(\"13.4\", \"19.4\")\nif other and not same(other.get(\"peak\"), 19.4):\n    miss(\"14.2 is the largest here, but only because it came last. Use the command that checks every reading.\")\n",
    "hints": [
-    "forces.append(...) adds an item.",
-    "max(forces) gives the largest."
+    "append adds one item to the end of a list.",
+    "One of sum(), min() and max() finds the largest."
    ],
-   "packages": []
+   "packages": [],
+   "files": {}
   },
   {
    "id": "divination",
@@ -101,16 +105,18 @@
    "spell": "Divination",
    "title": "if / elif / else: making decisions",
    "mentor": "A seer reads the signs and chooses. Your code can too.",
-   "lesson": "<p><code>if</code> runs a block only when its condition is True. Indent the block with 4 spaces.</p>\n<pre>if hr < 60:\n    label = \"bradycardia\"\nelif hr > 100:\n    label = \"tachycardia\"\nelse:\n    label = \"normal\"</pre>\n<p>Comparisons: <code>&lt;  &gt;  &lt;=  &gt;=  ==  !=</code>. Note <code>==</code> compares; a single <code>=</code> assigns.</p>",
-   "task": "Write a function classify(hr) that returns \"low\" below 60, \"high\" above 100, and \"normal\" otherwise. (The def line is written for you.)",
+   "lesson": "<p><code>if</code> runs a block only when its condition is True. The block is the part pushed in by 4 spaces.</p>\n<pre>if hr &lt; 60:\n    label = \"bradycardia\"\nelif hr &gt; 100:\n    label = \"tachycardia\"\nelse:\n    label = \"normal\"</pre>\n<p>Python checks from the top and takes the first match. <code>elif</code> means \"otherwise, if\".</p>\n<p>Comparisons: <code>&lt;  &gt;  &lt;=  &gt;=  ==  !=</code>. Note <code>==</code> compares; a single <code>=</code> stores.</p>\n<p>The task wraps this in a <b>function</b>. <code>def classify(hr):</code> names a spell that is handed one value, hr. Inside it, <code>return \"low\"</code> hands the answer back. You'll write whole functions yourself in two lessons. Today you only fill in the inside.</p>",
+   "task": "Fill in classify(hr) so it returns \"low\" below 60, \"high\" above 100, and \"normal\" otherwise. The def line is written for you; replace pass with your if / elif / else.",
    "starter": "def classify(hr):\n    # your if / elif / else here\n    pass\n\nprint(classify(72))\n",
    "solution": "def classify(hr):\n    if hr < 60:\n        return \"low\"\n    elif hr > 100:\n        return \"high\"\n    else:\n        return \"normal\"\n\nprint(classify(72))\n",
-   "check": "assert classify(45) == \"low\", \"classify(45) should be \\\"low\\\".\"\nassert classify(130) == \"high\", \"classify(130) should be \\\"high\\\".\"\nassert classify(72) == \"normal\", \"classify(72) should be \\\"normal\\\".\"\nassert classify(60) == \"normal\" and classify(100) == \"normal\", \"Edges matter: 60 and 100 are both normal.\"\n",
+   "check": "gives(\"classify(45)\", \"low\")\ngives(\"classify(130)\", \"high\")\ngives(\"classify(72)\", \"normal\")\nfor edge in (60, 100):\n    gives(f\"classify({edge})\", \"normal\", f\"Check the edges. {edge} isn't below 60 or above 100, so it's normal.\")\n",
    "hints": [
-    "Replace pass with if / elif / else.",
-    "Each branch should return a word in quotes."
+    "pass means \"nothing here yet\". Your if goes in its place, pushed in by 4 spaces.",
+    "Each branch is one line: return and a word in quotes.",
+    "Two comparisons are enough. else catches the rest."
    ],
-   "packages": []
+   "packages": [],
+   "files": {}
   },
   {
    "id": "ritual",
@@ -118,16 +124,17 @@
    "spell": "Ritual of Repetition",
    "title": "for loops",
    "mentor": "Why cast the same spell twenty times by hand? A loop chants it for you.",
-   "lesson": "<p>A <code>for</code> loop runs its block once for each item:</p>\n<pre>for f in forces:\n    print(f * 9.81)</pre>\n<p>Use <code>range(n)</code> to count 0 to n-1, and keep a running total by starting at 0 and adding as you go:</p>\n<pre>total = 0\nfor f in forces:\n    total += f</pre>",
+   "lesson": "<p>A <code>for</code> loop runs its block once for each item:</p>\n<pre>for f in forces:\n    print(f * 9.81)</pre>\n<p><code>f</code> is a name you pick. It holds the first item, then the second, and so on.</p>\n<p>Use <code>range(n)</code> to count 0 to n-1. To keep a running total, start at 0 before the loop and add as you go:</p>\n<pre>total = 0\nfor f in forces:\n    total += f      # the same as total = total + f</pre>\n<p>An <code>if</code> can live inside the loop. Push it in once for the loop, and its own block in once more.</p>",
    "task": "Count how many readings in hr_trace are above 100 and store it in n_high. Then print n_high. Use a loop (no shortcuts yet).",
    "starter": "hr_trace = [88, 102, 97, 110, 121, 95, 101]\n\nn_high = 0\n",
    "solution": "hr_trace = [88, 102, 97, 110, 121, 95, 101]\n\nn_high = 0\nfor hr in hr_trace:\n    if hr > 100:\n        n_high += 1\nprint(n_high)\n",
-   "check": "assert \"n_high\" in dir() and n_high == 4, \"n_high should be 4 (102, 110, 121 and 101).\"\nassert \"4\" in __out__, \"Print n_high at the end.\"\n",
+   "check": "number(\"n_high\", 4, f\"n_high is {show(have('n_high'))}. By hand, 102, 110, 121 and 101 are above 100, so it should be 4. Does n_high change inside the if?\")\nif not uses(\"For\", \"While\"):\n    miss(\"Right number. This once, get there with a for loop: it's the spell everything later is built on.\")\nother = again(\"[88, 102, 97, 110, 121, 95, 101]\", \"[100, 101, 99, 250]\")\nif other and same(other.get(\"n_high\"), 3):\n    miss(\"It works on this trace, but a reading of exactly 100 would count too. Above 100 means > and not >=.\")\nif other and not same(other.get(\"n_high\"), 2):\n    miss(\"4 is right for this trace, but it doesn't follow the readings when they change. Let the loop do the counting.\")\nprinted(4, \"n_high is right. Print it at the end.\")\n",
    "hints": [
-    "for hr in hr_trace:",
-    "Inside the loop: if hr > 100: n_high += 1"
+    "Go through hr_trace one reading at a time with for.",
+    "Inside the loop, ask if the reading is above 100. Only then add 1 to n_high."
    ],
-   "packages": []
+   "packages": [],
+   "files": {}
   },
   {
    "id": "spellcraft",
@@ -136,15 +143,16 @@
    "title": "Writing your own functions",
    "mentor": "A true mage doesn't just cast spells. They invent them.",
    "lesson": "<p><code>def</code> makes a reusable spell. Inputs go in the brackets, and <code>return</code> sends the answer back:</p>\n<pre>def to_kg(mass_g):\n    return mass_g / 1000\n\nto_kg(312.5)   # 0.3125</pre>\n<p>Good functions do one job, have a name that says what that job is, and return a value instead of printing it, so other code can use the result.</p>",
-   "task": "Write mean(values) that returns the average of a list of numbers. Then print mean([10, 20, 30, 40]).",
+   "task": "Write mean(values) that returns the average of a list of numbers: replace the ... with your own line. Then print mean([10, 20, 30, 40]).",
    "starter": "def mean(values):\n    ...\n\n",
    "solution": "def mean(values):\n    return sum(values) / len(values)\n\nprint(mean([10, 20, 30, 40]))\n",
-   "check": "assert mean([10, 20, 30, 40]) == 25, \"mean([10, 20, 30, 40]) should return 25.\"\nassert abs(mean([1.5, 2.5]) - 2.0) < 1e-9, \"Try it on decimals too: mean([1.5, 2.5]) should be 2.0.\"\nassert \"25\" in __out__, \"Print the result so it shows.\"\n",
+   "check": "gives(\"mean([10, 20, 30, 40])\", 25)\ngives(\"mean([1.5, 2.5])\", 2.0)\ngives(\"mean([1, 2])\", 1.5, \"mean([1, 2]) should give 1.5. A double slash // throws the decimals away; a single / keeps them.\")\ngives(\"mean([6])\", 6)\nprinted(25, \"mean works. Now print mean([10, 20, 30, 40]) below the function.\")\n",
    "hints": [
-    "sum(values) adds them up.",
-    "len(values) counts them. Divide one by the other."
+    "Two commands from Potion Shelf do most of it: one adds a list up, the other counts it.",
+    "The average is the sum divided by the count. Start the line with return."
    ],
-   "packages": []
+   "packages": [],
+   "files": {}
   },
   {
    "id": "grimoire",
@@ -152,16 +160,18 @@
    "spell": "Grimoire of Names",
    "title": "Dictionaries: values by name",
    "mentor": "Your lab notebook doesn't number every fact. It names them. That's a dictionary.",
-   "lesson": "<p>A <b>dict</b> stores values under keys:</p>\n<pre>rat = {\"id\": \"R-07\", \"sex\": \"F\", \"mass_g\": 280}\nrat[\"mass_g\"]          # 280\nrat[\"group\"] = \"OVX\"   # add a new key</pre>\n<p>A list of dicts is how most real data looks before it becomes a table: one dict per subject.</p>",
+   "lesson": "<p>A <b>dict</b> stores values under keys:</p>\n<pre>rat = {\"id\": \"R-07\", \"sex\": \"F\", \"mass_g\": 280}\nrat[\"mass_g\"]          # 280\nrat[\"group\"] = \"OVX\"   # add a new key</pre>\n<p>A list of dicts is how most real data looks before it becomes a table: one dict per subject. Loop over it and each turn hands you one whole rat:</p>\n<pre>heavy = []\nfor r in cohort:\n    if r[\"mass_g\"] &gt; 300:\n        heavy.append(r[\"id\"])</pre>\n<p>Starting with an empty list and adding the ones you want is a pattern you'll use all the time.</p>",
    "task": "From cohort, compute the mean mass of the female (\"F\") rats and store it in mean_f. Print it.",
    "starter": "cohort = [\n    {\"id\": \"R-01\", \"sex\": \"F\", \"mass_g\": 270},\n    {\"id\": \"R-02\", \"sex\": \"M\", \"mass_g\": 410},\n    {\"id\": \"R-03\", \"sex\": \"F\", \"mass_g\": 290},\n    {\"id\": \"R-04\", \"sex\": \"M\", \"mass_g\": 395},\n    {\"id\": \"R-05\", \"sex\": \"F\", \"mass_g\": 310},\n]\n\n",
-   "solution": "cohort = [\n    {\"id\": \"R-01\", \"sex\": \"F\", \"mass_g\": 270},\n    {\"id\": \"R-02\", \"sex\": \"M\", \"mass_g\": 410},\n    {\"id\": \"R-03\", \"sex\": \"F\", \"mass_g\": 290},\n    {\"id\": \"R-04\", \"sex\": \"M\", \"mass_g\": 395},\n    {\"id\": \"R-05\", \"sex\": \"F\", \"mass_g\": 310},\n]\n\nfemale = [r[\"mass_g\"] for r in cohort if r[\"sex\"] == \"F\"]\nmean_f = sum(female) / len(female)\nprint(mean_f)\n",
-   "check": "assert \"mean_f\" in dir() and abs(mean_f - 290) < 1e-9, \"mean_f should be 290: the average of 270, 290 and 310.\"\nassert \"290\" in __out__, \"Print mean_f.\"\n",
+   "solution": "cohort = [\n    {\"id\": \"R-01\", \"sex\": \"F\", \"mass_g\": 270},\n    {\"id\": \"R-02\", \"sex\": \"M\", \"mass_g\": 410},\n    {\"id\": \"R-03\", \"sex\": \"F\", \"mass_g\": 290},\n    {\"id\": \"R-04\", \"sex\": \"M\", \"mass_g\": 395},\n    {\"id\": \"R-05\", \"sex\": \"F\", \"mass_g\": 310},\n]\n\nfemale = []\nfor r in cohort:\n    if r[\"sex\"] == \"F\":\n        female.append(r[\"mass_g\"])\nmean_f = sum(female) / len(female)\nprint(mean_f)\n",
+   "check": "if \"mean_f\" in dir() and same(mean_f, 335):\n    miss(\"335 is the average of all five rats. Only the ones whose sex is F should count.\")\nnumber(\"mean_f\", 290, f\"mean_f is {show(have('mean_f'))}. By hand, 270, 290 and 310 average to 290.\", tol=1e-6)\nother = again('\"mass_g\": 270', '\"mass_g\": 300')\nif other and not same(other.get(\"mean_f\"), 300, 1e-6):\n    miss(\"290 is right for these rats, but it stays 290 when a rat's mass changes. Work it out from cohort.\")\nprinted(290, \"mean_f is right. Print it.\")\n",
    "hints": [
-    "Loop over cohort and check r[\"sex\"] == \"F\".",
-    "Collect the masses in a list, then sum / len."
+    "Start with an empty list for the female masses, then loop over cohort.",
+    "Inside the loop, compare r[\"sex\"] with \"F\" and append r[\"mass_g\"].",
+    "After the loop, average the list the way you did in Spellcrafting."
    ],
-   "packages": []
+   "packages": [],
+   "files": {}
   },
   {
    "id": "countercurse",
@@ -169,16 +179,18 @@
    "spell": "Counter-curse",
    "title": "Errors and try / except",
    "mentor": "Real data is cursed: blanks, typos, \"N/A\". A good mage expects curses.",
-   "lesson": "<p>When Python can't do something it <b>raises</b> an error and stops. <code>try</code> / <code>except</code> catches a specific error so your code can carry on:</p>\n<pre>try:\n    x = float(\"N/A\")\nexcept ValueError:\n    x = None</pre>\n<p>Catch the specific error you expect (<code>ValueError</code>, <code>KeyError</code>…), never a bare <code>except:</code>, or you'll hide real bugs.</p>",
-   "task": "Write to_float(text) that returns the number for text like \"12.5\" and returns None when it can't be read. Then clean raw into clean (a list with the bad entries left out) and print clean.",
+   "lesson": "<p>When Python can't do something it <b>raises</b> an error and stops. <code>try</code> / <code>except</code> catches a specific error so your code can carry on:</p>\n<pre>try:\n    x = float(\"N/A\")\nexcept ValueError:\n    x = None</pre>\n<p><code>None</code> is Python's word for \"nothing here\". Ask about it with <code>is</code>:</p>\n<pre>if x is not None:\n    print(\"a real reading\")</pre>\n<p>Don't shorten that to <code>if x:</code>, because a reading of 0 would count as nothing too.</p>\n<p>Catch the specific error you expect (<code>ValueError</code>, <code>KeyError</code>…), never a bare <code>except:</code>, or you'll hide real bugs.</p>",
+   "task": "Write to_float(text) that returns the number for text like \"12.5\" and returns None when it can't be read. Then loop over raw and build clean, a list of the good numbers only. Print clean.",
    "starter": "raw = [\"12.5\", \"13.1\", \"N/A\", \"\", \"12.9\", \"err\"]\n\ndef to_float(text):\n    ...\n\n",
-   "solution": "raw = [\"12.5\", \"13.1\", \"N/A\", \"\", \"12.9\", \"err\"]\n\ndef to_float(text):\n    try:\n        return float(text)\n    except ValueError:\n        return None\n\nclean = [v for v in (to_float(t) for t in raw) if v is not None]\nprint(clean)\n",
-   "check": "assert to_float(\"3.5\") == 3.5, \"to_float(\\\"3.5\\\") should give 3.5.\"\nassert to_float(\"N/A\") is None and to_float(\"\") is None, \"Unreadable text should give None.\"\nassert \"clean\" in dir() and clean == [12.5, 13.1, 12.9], \"clean should be [12.5, 13.1, 12.9].\"\n",
+   "solution": "raw = [\"12.5\", \"13.1\", \"N/A\", \"\", \"12.9\", \"err\"]\n\ndef to_float(text):\n    try:\n        return float(text)\n    except ValueError:\n        return None\n\nclean = []\nfor text in raw:\n    value = to_float(text)\n    if value is not None:\n        clean.append(value)\nprint(clean)\n",
+   "check": "gives('to_float(\"3.5\")', 3.5)\ngives('to_float(\"7\")', 7.0)\nfor bad in (\"N/A\", \"\", \"slipped\"):\n    gives(f'to_float(\"{bad}\")', None, f'to_float(\"{bad}\") should give None, which is written without quotes.')\nimport ast as _ast\nif any(isinstance(n, _ast.ExceptHandler) and n.type is None for n in _ast.walk(_ast.parse(__src__))):\n    miss(\"It works, but a bare except: also hides your own typos. Name the error you expect after except.\")\nif \"clean\" not in dir():\n    miss(\"to_float works. Now build clean: an empty list, a loop over raw, and only the numbers that aren't None.\")\nif None in clean:\n    miss(\"The unreadable ones are still in there as None. Only append a value when it is not None.\")\nif clean != [12.5, 13.1, 12.9]:\n    miss(f\"clean is {show(clean)}. It should be [12.5, 13.1, 12.9], as numbers.\")\nother = again('\"12.9\"', '\"0\"')\nif other and other.get(\"clean\") == [12.5, 13.1]:\n    miss(\"A rat that scored 0 would vanish from clean. 0 is a real reading, so test with is not None.\")\nif other and other.get(\"clean\") != [12.5, 13.1, 0.0]:\n    miss(\"Right list, but it doesn't follow raw when the readings change. Build it with the loop and to_float.\")\nprinted(13.1, \"clean is right. Print it.\")\n",
    "hints": [
-    "Inside to_float: try: return float(text)",
-    "except ValueError: return None"
+    "Inside to_float, try to return float(text).",
+    "If that raises a ValueError, return None instead.",
+    "For clean, start with [] and append each value that is not None."
    ],
-   "packages": []
+   "packages": [],
+   "files": {}
   },
   {
    "id": "appraisal",
@@ -190,12 +202,13 @@
    "task": "This moving_average is meant to average every window of 3 readings. On 5 readings it should give 3 values, but it's missing the last one. Fix the bug (one small change).",
    "starter": "def moving_average(x, w=3):\n    out = []\n    for i in range(len(x) - w):\n        out.append(sum(x[i:i + w]) / w)\n    return out\n\nprint(moving_average([1, 2, 3, 4, 5]))  # should be [2.0, 3.0, 4.0]\n",
    "solution": "def moving_average(x, w=3):\n    out = []\n    for i in range(len(x) - w + 1):\n        out.append(sum(x[i:i + w]) / w)\n    return out\n\nprint(moving_average([1, 2, 3, 4, 5]))  # should be [2.0, 3.0, 4.0]\n",
-   "check": "assert moving_average([1, 2, 3, 4, 5]) == [2.0, 3.0, 4.0], \"Still cursed: it should return [2.0, 3.0, 4.0].\"\nassert moving_average([2, 4, 6], 3) == [4.0], \"A list exactly one window long should give one value.\"\nassert moving_average([1, 2, 3, 4], 2) == [1.5, 2.5, 3.5], \"Check it works for other window sizes too.\"\n",
+   "check": "gives(\"moving_average([1, 2, 3, 4, 5])\", [2.0, 3.0, 4.0], \"Still cursed: 5 readings should give [2.0, 3.0, 4.0].\")\ngives(\"moving_average([2, 4, 6], 3)\", [4.0], \"A list exactly one window long should give one value.\")\ngives(\"moving_average([1, 2, 3, 4], 2)\", [1.5, 2.5, 3.5], \"It works for a window of 3, but not for a window of 2. Use w instead of a fixed number.\")\ngives(\"moving_average([1, 2], 3)\", [], \"Two readings can't fill a window of 3, so that should give an empty list. The fix belongs in range().\")\n",
    "hints": [
     "How many windows of 3 fit in 5 readings? Count by hand.",
     "Look at the range() line."
    ],
-   "packages": []
+   "packages": [],
+   "files": {}
   },
   {
    "id": "numpy",
@@ -203,18 +216,19 @@
    "spell": "NumPy Arcana",
    "title": "NumPy: fast maths on whole arrays",
    "mentor": "The scholars of the lab don't loop by hand. They summon NumPy, the arcane library behind nearly all scientific Python.",
-   "lesson": "<p>A NumPy <b>array</b> lets you do maths on every value at once:</p>\n<pre>import numpy as np\nf = np.array([12.1, 13.4, 11.8])\nf * 9.81          # every value times 9.81\nf.mean(), f.std() # summary statistics\nf[f > 12]         # only the values above 12</pre>\n<p>This is the foundation under pandas, SciPy and scikit-learn, the libraries in nearly every biomedical engineering job posting.</p>",
+   "lesson": "<p>A NumPy <b>array</b> lets you do maths on every value at once:</p>\n<pre>import numpy as np\nf = np.array([12.1, 13.4, 11.8])\nf * 9.81          # every value times 9.81\nf.mean(), f.max(), f.std()\nf &gt; 12            # [True, True, False]\nf[f &gt; 12]         # only the values above 12</pre>\n<p>True counts as 1 and False as 0, so adding up a row of them counts the Trues.</p>\n<p>When do you want an array and not a list? When you have many numbers of one kind and you're about to do maths on them. Lists are for mixed things, and for growing one item at a time.</p>\n<p>This is the foundation under pandas, SciPy and scikit-learn, the libraries most scientific Python is built on.</p>",
    "task": "force is a muscle force trace in newtons. Store its mean in f_mean, its peak in f_peak, and the number of samples above 50 N in n_active. Use NumPy, no loops.",
    "starter": "import numpy as np\n\nforce = np.array([2.1, 3.0, 18.4, 47.9, 63.2, 71.5, 68.0, 52.3, 30.1, 4.2])\n\n",
    "solution": "import numpy as np\n\nforce = np.array([2.1, 3.0, 18.4, 47.9, 63.2, 71.5, 68.0, 52.3, 30.1, 4.2])\n\nf_mean = force.mean()\nf_peak = force.max()\nn_active = int((force > 50).sum())\nprint(f_mean, f_peak, n_active)\n",
-   "check": "import numpy as _np\nassert \"f_mean\" in dir() and abs(f_mean - 36.07) < 0.01, \"f_mean should be about 36.07. Try force.mean().\"\nassert \"f_peak\" in dir() and abs(f_peak - 71.5) < 1e-9, \"f_peak should be 71.5. Try force.max().\"\nassert \"n_active\" in dir() and int(n_active) == 4, \"n_active should be 4. (force > 50) gives True/False; .sum() counts the Trues.\"\n",
+   "check": "number(\"f_mean\", 36.07, f\"f_mean is {show(have('f_mean'))}. The mean of the whole trace is about 36.07.\", tol=0.01)\nnumber(\"f_peak\", 71.5, \"f_peak should be the largest value in the trace.\")\nif hasattr(have(\"n_active\"), \"dtype\") and getattr(n_active, \"ndim\", 0) == 1:\n    if n_active.dtype == bool:\n        miss(\"n_active is a row of True and False. True counts as 1, so which command adds them up?\")\n    miss(\"n_active holds the values above 50. You want how many there are, not the values.\")\nnumber(\"n_active\", 4, f\"n_active is {show(n_active)}. By eye, 63.2, 71.5, 68.0 and 52.3 are above 50, so it should be 4.\")\nif uses(\"For\", \"While\"):\n    miss(\"Right answers, but try it without the loop. An array can be compared with 50 all at once.\")\nother = again(\"63.2\", \"50.0\")\nif other and same(other.get(\"n_active\"), 4):\n    miss(\"These are right for this trace only. Either 50 itself is counted (above means >), or the 4 is typed in.\")\nif other and not same(other.get(\"f_mean\"), 34.75, 0.01):\n    miss(\"f_mean is right for this trace, but it doesn't follow the data when a sample changes. Let NumPy work it out.\")\n",
    "hints": [
-    "force.mean() and force.max()",
-    "(force > 50).sum() counts how many are True."
+    "Every array has .mean() and .max(). The brackets make them run.",
+    "force > 50 gives True or False for each sample. Add those up with .sum()."
    ],
    "packages": [
     "numpy"
-   ]
+   ],
+   "files": {}
   },
   {
    "id": "vigil",
@@ -222,16 +236,17 @@
    "spell": "Vigil",
    "title": "while loops and break",
    "mentor": "Some spells don't know in advance how long they'll run. A vigil keeps watch until something happens.",
-   "lesson": "<p>A <code>for</code> loop runs once per item. A <code>while</code> loop runs <b>as long as a condition is True</b>:</p>\n<pre>t = 0\nwhile t < 10:\n    t += 2</pre>\n<p><code>break</code> leaves a loop early, the moment you've found what you were watching for. This is how you find, for example, the first sample where a muscle switches on.</p>",
+   "lesson": "<p>A <code>for</code> loop runs once per item. A <code>while</code> loop runs <b>as long as a condition is True</b>:</p>\n<pre>t = 0\nwhile t &lt; 10:\n    t += 2</pre>\n<p>Something inside the loop has to change, or it never ends. (If that happens here, the page stops it for you after 10 seconds.)</p>\n<p><code>break</code> leaves a loop early, the moment you've found what you were watching for:</p>\n<pre>i = 0\nwhile i &lt; len(temps):\n    if temps[i] &gt; 38:\n        break\n    i += 1\n# i is now the position of the first fever</pre>\n<p>This is how you find the first sample where a muscle switches on.</p>",
    "task": "force is a recording in newtons, one sample per ms. Use a loop to find the index of the FIRST sample above 20 N (the onset) and store it in onset. Print it.",
    "starter": "force = [1.2, 1.5, 1.1, 4.8, 12.6, 25.3, 40.1, 38.7, 22.0, 3.1]\n\n",
    "solution": "force = [1.2, 1.5, 1.1, 4.8, 12.6, 25.3, 40.1, 38.7, 22.0, 3.1]\n\ni = 0\nwhile i < len(force):\n    if force[i] > 20:\n        break\n    i += 1\nonset = i\nprint(onset)\n",
-   "check": "assert \"onset\" in dir() and onset == 5, \"onset should be 5: force[5] = 25.3 is the first value above 20.\"\nassert \"5\" in __out__, \"Print onset too.\"\n",
+   "check": "number(\"onset\", 5, f\"onset is {show(have('onset'))}. Count from 0 to the first value above 20: that's 25.3, at position 5.\")\nif not uses(\"For\", \"While\", \"ListComp\", \"GeneratorExp\"):\n    miss(\"Right, by eye. On a real trace with 50,000 samples you'd need a loop, so build one here.\")\nflat = \"[1.2, 1.5, 1.1, 4.8, 12.6, 25.3, 40.1, 38.7, 22.0, 3.1]\"\nother = again(flat, \"[4.8, 20.0, 31.0, 40.1, 22.0, 3.1]\")\nif other and same(other.get(\"onset\"), 1):\n    miss(\"It works here, but a sample of exactly 20 would count as switched on. Above 20 means >.\")\nif other and not same(other.get(\"onset\"), 2):\n    miss(\"5 is right for this trace, but onset doesn't follow the data when it changes. Let the loop find it.\")\nprinted(5, \"onset is right. Print it.\")\n",
    "hints": [
-    "Start a counter at 0 and add 1 each pass.",
-    "Inside the loop: if force[i] > 20: break"
+    "Start a counter at 0 and move it on by 1 each turn.",
+    "Look at force[i] before you move on. Above 20? Then break, and the counter is your answer."
    ],
-   "packages": []
+   "packages": [],
+   "files": {}
   },
   {
    "id": "scrollreader",
@@ -239,15 +254,18 @@
    "spell": "Scroll Reader",
    "title": "Reading a CSV file",
    "mentor": "Every experiment ends up as a spreadsheet. The Scroll Reader turns rows of text into data you can cast on.",
-   "lesson": "<p>Python's built-in <code>csv</code> module reads comma-separated files. <code>csv.DictReader</code> gives you each row as a dictionary keyed by the header:</p>\n<pre>import csv, io\ntext = \"id,mass_g\\nR-01,270\\nR-02,410\\n\"\nfor row in csv.DictReader(io.StringIO(text)):\n    print(row[\"id\"], float(row[\"mass_g\"]))</pre>\n<p>Every value arrives as <b>text</b>, so convert numbers with <code>float()</code> or <code>int()</code>. (With a real file you'd use <code>open(\"data.csv\")</code> instead of <code>io.StringIO</code>.)</p>",
-   "task": "Read DATA into a list called rats, one dictionary per row, with mass_g converted to a float. Then print how many rats there are.",
-   "starter": "import csv, io\n\nDATA = \"\"\"id,sex,mass_g\nR-01,F,270\nR-02,M,410\nR-03,F,292.5\nR-04,M,398\n\"\"\"\n\n",
-   "solution": "import csv, io\n\nDATA = \"\"\"id,sex,mass_g\nR-01,F,270\nR-02,M,410\nR-03,F,292.5\nR-04,M,398\n\"\"\"\n\nrats = []\nfor row in csv.DictReader(io.StringIO(DATA)):\n    row[\"mass_g\"] = float(row[\"mass_g\"])\n    rats.append(row)\nprint(len(rats))\n",
-   "check": "assert \"rats\" in dir() and isinstance(rats, list) and len(rats) == 4, \"rats should be a list of 4 rows.\"\nassert rats[2][\"id\"] == \"R-03\" and rats[2][\"sex\"] == \"F\", \"Each row should keep its id and sex.\"\nassert all(isinstance(r[\"mass_g\"], float) for r in rats), \"Convert mass_g with float() so you can do maths on it.\"\nassert \"4\" in __out__, \"Print how many rats there are.\"\n",
+   "lesson": "<p>Python's built-in <code>csv</code> module reads comma-separated files. <code>csv.DictReader</code> gives you each row as a dictionary, with the header line as the keys:</p>\n<pre>import csv\n\nwith open(\"doses.csv\") as f:\n    for row in csv.DictReader(f):\n        print(row[\"drug\"], float(row[\"mg\"]))</pre>\n<p><code>with open(...) as f:</code> opens the file, calls it f, and closes it again when the block ends, even if something fails halfway.</p>\n<p>Every value arrives as <b>text</b>, so convert numbers with <code>float()</code> or <code>int()</code>.</p>\n<p>The file for this lesson is shown above the editor. Your spell can open it by name.</p>",
+   "task": "Read rats.csv into a list called rats, one dictionary per row, with mass_g converted to a float. Then print how many rats there are.",
+   "starter": "import csv\n\nrats = []\n",
+   "solution": "import csv\n\nrats = []\nwith open(\"rats.csv\") as f:\n    for row in csv.DictReader(f):\n        row[\"mass_g\"] = float(row[\"mass_g\"])\n        rats.append(row)\nprint(len(rats))\n",
+   "check": "if not isinstance(have(\"rats\"), list):\n    miss(\"rats should be a list. Start with [] and append one row at a time.\")\nif not rats:\n    miss(\"rats is still empty. Append each row inside the loop.\")\nif not isinstance(rats[0], dict):\n    miss(\"Each item in rats should be a whole row with its id, sex and mass_g. DictReader gives you exactly that, so append the row.\")\nif len(rats) != 4:\n    miss(f\"rats has {len(rats)} rows and the file has 4. Is the append inside the loop?\")\nif not all(\"mass_g\" in r and \"id\" in r and \"sex\" in r for r in rats):\n    miss(\"Keep the columns as they're named in the file: id, sex and mass_g.\")\nif len({r[\"id\"] for r in rats}) != 4:\n    miss(\"The same rat is in there more than once. Append the row you've just read.\")\nif any(isinstance(r[\"mass_g\"], str) for r in rats):\n    miss(\"mass_g is still text. Convert it with float() and store it back in the row.\")\nif not same([r[\"mass_g\"] for r in rats], [270.0, 410.0, 292.5, 398.0]):\n    miss(\"The masses don't match the file. Convert them, but leave the values and the grams alone.\")\nother = again(\"R-04,M,398\", \"R-04,M,398\\nR-05,F,300\")\nif other and len(other.get(\"rats\", [])) != 5:\n    miss(\"Right rats, but they're typed in. Add a fifth rat to the file and yours still has four. Read them from rats.csv.\")\nprinted(4, \"The rats are loaded. Now print how many there are.\")\n",
    "hints": [
-    "for row in csv.DictReader(io.StringIO(DATA)):",
-    "Inside the loop: row[\"mass_g\"] = float(row[\"mass_g\"]), then rats.append(row)"
+    "Copy the shape of the example: with open, then for row in csv.DictReader(f).",
+    "Inside the loop, replace row[\"mass_g\"] with its float, then append the row to rats."
    ],
+   "files": {
+    "rats.csv": "id,sex,mass_g\nR-01,F,270\nR-02,M,410\nR-03,F,292.5\nR-04,M,398\n"
+   },
    "packages": []
   },
   {
@@ -260,12 +278,32 @@
    "task": "Make heaviest, the rats sorted from heaviest to lightest, then print the id of the heaviest rat.",
    "starter": "rats = [\n    {\"id\": \"R-01\", \"mass_g\": 270.0},\n    {\"id\": \"R-02\", \"mass_g\": 410.0},\n    {\"id\": \"R-03\", \"mass_g\": 292.5},\n    {\"id\": \"R-04\", \"mass_g\": 398.0},\n]\n\n",
    "solution": "rats = [\n    {\"id\": \"R-01\", \"mass_g\": 270.0},\n    {\"id\": \"R-02\", \"mass_g\": 410.0},\n    {\"id\": \"R-03\", \"mass_g\": 292.5},\n    {\"id\": \"R-04\", \"mass_g\": 398.0},\n]\n\nheaviest = sorted(rats, key=lambda r: r[\"mass_g\"], reverse=True)\nprint(heaviest[0][\"id\"])\n",
-   "check": "assert \"heaviest\" in dir() and [r[\"id\"] for r in heaviest] == [\"R-02\", \"R-04\", \"R-03\", \"R-01\"], \"heaviest should run R-02, R-04, R-03, R-01.\"\nassert \"R-02\" in __out__, \"Print the id of the heaviest rat.\"\n",
+   "check": "if have(\"heaviest\") is None:\n    miss(\"heaviest is None. .sort() rearranges the list it's called on and gives nothing back; sorted() hands you a new one.\")\nif isinstance(heaviest, dict) or not isinstance(heaviest, (list, tuple)):\n    miss(\"heaviest should be the whole list in order, not one rat.\")\nif not all(isinstance(r, dict) and \"id\" in r for r in heaviest):\n    miss(\"Keep the whole rats in heaviest, with their id and mass_g. Sort rats itself.\")\nids = [r[\"id\"] for r in heaviest]\nif ids == [\"R-01\", \"R-03\", \"R-04\", \"R-02\"]:\n    miss(\"That's lightest first. One more input to sorted() turns it around.\")\nif ids != [\"R-02\", \"R-04\", \"R-03\", \"R-01\"]:\n    miss(f\"The order is {ids}. By mass it should run R-02, R-04, R-03, R-01.\")\nother = again('\"mass_g\": 270.0', '\"mass_g\": 500.0')\nif other and [r[\"id\"] for r in other.get(\"heaviest\", [])][:1] != [\"R-01\"]:\n    miss(\"Right order, but it doesn't follow the masses when they change. Let sorted() do it with key=.\")\nif not any(\"R-02\" in line and \"{\" not in line and \"R-01\" not in line for line in __out__.splitlines()):\n    miss(\"The order is right. Now print only the id of the first rat in heaviest.\")\n",
    "hints": [
-    "sorted(rats, key=lambda r: r[\"mass_g\"], ...)",
-    "Add reverse=True for heaviest first."
+    "sorted() needs the list, and key= tells it what to compare.",
+    "reverse=True puts the largest first.",
+    "The heaviest rat is the first item of your sorted list, and its id is under \"id\"."
    ],
-   "packages": []
+   "packages": [],
+   "files": {}
+  },
+  {
+   "id": "condensing",
+   "chapter": 4,
+   "spell": "Condensing Charm",
+   "title": "List comprehensions: a loop in one line",
+   "mentor": "You've written the same little loop three times now. Mages get tired too, so there's a short way to say it.",
+   "lesson": "<p>This pattern keeps coming back: start an empty list, loop, maybe check something, append.</p>\n<pre>kg = []\nfor m in masses:\n    if m &gt; 300:\n        kg.append(m / 1000)</pre>\n<p>A <b>list comprehension</b> says it in one line:</p>\n<pre>kg = [m / 1000 for m in masses if m &gt; 300]</pre>\n<p>Read it from the middle: <i>for each m in masses, if it's above 300, give me m / 1000</i>. The <code>if</code> part is optional.</p>\n<p>Use it when the loop only builds a list. If you need more than one step or a <code>try</code>, write the full loop. Code that's easy to read beats code that's short.</p>",
+   "task": "Each rat has a force and a body mass. Make ids, the ids of the rats heavier than 300 g, and rel, every rat's force divided by its mass. One line each, with comprehensions. Print both.",
+   "starter": "rats = [\n    {\"id\": \"R-01\", \"mass_g\": 270.0, \"force_n\": 1.35},\n    {\"id\": \"R-02\", \"mass_g\": 410.0, \"force_n\": 1.64},\n    {\"id\": \"R-03\", \"mass_g\": 300.0, \"force_n\": 1.50},\n    {\"id\": \"R-04\", \"mass_g\": 400.0, \"force_n\": 1.80},\n]\n\n",
+   "solution": "rats = [\n    {\"id\": \"R-01\", \"mass_g\": 270.0, \"force_n\": 1.35},\n    {\"id\": \"R-02\", \"mass_g\": 410.0, \"force_n\": 1.64},\n    {\"id\": \"R-03\", \"mass_g\": 300.0, \"force_n\": 1.50},\n    {\"id\": \"R-04\", \"mass_g\": 400.0, \"force_n\": 1.80},\n]\n\nids = [r[\"id\"] for r in rats if r[\"mass_g\"] > 300]\nrel = [r[\"force_n\"] / r[\"mass_g\"] for r in rats]\nprint(ids)\nprint(rel)\n",
+   "check": "if list(have(\"ids\")) == [\"R-02\", \"R-03\", \"R-04\"]:\n    miss(\"R-03 weighs exactly 300 g, and the task says heavier than 300.\")\nif list(ids) != [\"R-02\", \"R-04\"]:\n    miss(f\"ids is {show(ids)}. It should hold the ids of the two rats above 300 g.\")\nif hasattr(have(\"rel\"), \"__next__\"):\n    miss(\"rel is a recipe that hasn't run yet. Square brackets around it, not round ones, make the list.\")\nif len(rel) != 4:\n    miss(\"rel should have one number for every rat, so this one has no if in it.\")\nif not same(rel, [0.005, 0.004, 0.005, 0.0045], 1e-9):\n    miss(f\"rel is {show(rel)}. Divide each rat's force_n by its own mass_g.\")\nif not uses(\"ListComp\"):\n    miss(\"Both lists are right. Now say each one in a single line with a comprehension.\")\nprinted(\"R-04\", \"Print ids and rel so you can see them.\")\nprinted(0.0045, \"Print rel too.\")\n",
+   "hints": [
+    "Write the full loop on paper first, then move the append part to the front.",
+    "ids wants r[\"id\"], for every r in rats, if the mass is above 300."
+   ],
+   "packages": [],
+   "files": {}
   },
   {
    "id": "sortingritual",
@@ -273,16 +311,17 @@
    "spell": "Sorting Ritual",
    "title": "Grouping data and comparing groups",
    "mentor": "This is the question your whole thesis asks: do the groups differ? The ritual splits the data, then compares.",
-   "lesson": "<p>To compare groups, build a dictionary of lists, one list per group:</p>\n<pre>groups = {}\nfor r in rats:\n    groups.setdefault(r[\"sex\"], []).append(r[\"mass_g\"])\n# groups == {\"F\": [...], \"M\": [...]}</pre>\n<p><code>setdefault(key, [])</code> gives you the list for that key, making an empty one the first time. Then summarise each group.</p>",
+   "lesson": "<p>To compare groups, build a dictionary of lists, one list per group:</p>\n<pre>groups = {}\nfor r in rats:\n    if r[\"sex\"] not in groups:\n        groups[r[\"sex\"]] = []          # first time we meet this group\n    groups[r[\"sex\"]].append(r[\"mass_g\"])\n# groups == {\"F\": [...], \"M\": [...]}</pre>\n<p>Older hands write the middle part as <code>groups.setdefault(r[\"sex\"], []).append(...)</code>. It does the same thing.</p>\n<p>To visit every group, loop over <code>.items()</code>, which gives the key and the value together:</p>\n<pre>for sex, masses in groups.items():\n    print(sex, len(masses))</pre>",
    "task": "Group the rats by sex and store each group's mean mass in a dictionary called means, like {\"F\": ..., \"M\": ...}. Print means.",
    "starter": "rats = [\n    {\"id\": \"R-01\", \"sex\": \"F\", \"mass_g\": 270.0},\n    {\"id\": \"R-02\", \"sex\": \"M\", \"mass_g\": 410.0},\n    {\"id\": \"R-03\", \"sex\": \"F\", \"mass_g\": 290.0},\n    {\"id\": \"R-04\", \"sex\": \"M\", \"mass_g\": 390.0},\n    {\"id\": \"R-05\", \"sex\": \"F\", \"mass_g\": 310.0},\n]\n\n",
-   "solution": "rats = [\n    {\"id\": \"R-01\", \"sex\": \"F\", \"mass_g\": 270.0},\n    {\"id\": \"R-02\", \"sex\": \"M\", \"mass_g\": 410.0},\n    {\"id\": \"R-03\", \"sex\": \"F\", \"mass_g\": 290.0},\n    {\"id\": \"R-04\", \"sex\": \"M\", \"mass_g\": 390.0},\n    {\"id\": \"R-05\", \"sex\": \"F\", \"mass_g\": 310.0},\n]\n\ngroups = {}\nfor r in rats:\n    groups.setdefault(r[\"sex\"], []).append(r[\"mass_g\"])\nmeans = {sex: sum(v) / len(v) for sex, v in groups.items()}\nprint(means)\n",
-   "check": "assert \"means\" in dir() and isinstance(means, dict), \"Store the result in a dictionary called means.\"\nassert set(means) == {\"F\", \"M\"}, \"means should have one key per sex: F and M.\"\nassert abs(means[\"F\"] - 290.0) < 1e-9 and abs(means[\"M\"] - 400.0) < 1e-9, \"Expected F = 290.0 and M = 400.0.\"\n",
+   "solution": "rats = [\n    {\"id\": \"R-01\", \"sex\": \"F\", \"mass_g\": 270.0},\n    {\"id\": \"R-02\", \"sex\": \"M\", \"mass_g\": 410.0},\n    {\"id\": \"R-03\", \"sex\": \"F\", \"mass_g\": 290.0},\n    {\"id\": \"R-04\", \"sex\": \"M\", \"mass_g\": 390.0},\n    {\"id\": \"R-05\", \"sex\": \"F\", \"mass_g\": 310.0},\n]\n\ngroups = {}\nfor r in rats:\n    if r[\"sex\"] not in groups:\n        groups[r[\"sex\"]] = []\n    groups[r[\"sex\"]].append(r[\"mass_g\"])\n\nmeans = {}\nfor sex, masses in groups.items():\n    means[sex] = sum(masses) / len(masses)\nprint(means)\n",
+   "check": "if not isinstance(have(\"means\"), dict):\n    miss(\"means should be a dictionary with one entry per sex. Start it with {}.\")\nif set(means) != {\"F\", \"M\"}:\n    miss(f\"means should have the keys F and M. It has {show(sorted(map(str, means)))}.\")\nif isinstance(means[\"F\"], list):\n    miss(\"means still holds the lists of masses. Turn each list into one number: its average.\")\nif not same(means[\"F\"], 290.0, 1e-6) or not same(means[\"M\"], 400.0, 1e-6):\n    miss(f\"means is {show(means)}. By hand, the females average 290 and the males 400, as numbers.\")\nother = again('\"mass_g\": 270.0', '\"mass_g\": 390.0')\nif other and not same((other.get(\"means\") or {}).get(\"F\"), 330.0, 1e-6):\n    miss(\"Right for these rats, but change one mass and it's off. Divide each group's sum by its own len().\")\nprinted(290, \"means is right. Print it.\")\nprinted(400, \"Print means, with both groups.\")\n",
    "hints": [
-    "groups.setdefault(r[\"sex\"], []).append(r[\"mass_g\"])",
-    "Then means[sex] = sum(values) / len(values) for each group."
+    "Two steps: first sort the masses into groups, then average each group.",
+    "For the second step, start means as {} and loop over groups.items()."
    ],
-   "packages": []
+   "packages": [],
+   "files": {}
   },
   {
    "id": "familiar",
@@ -290,16 +329,17 @@
    "spell": "Summon Familiar",
    "title": "Classes: your own kind of object",
    "mentor": "A familiar carries its own data and knows its own tricks. In Python, that's a class.",
-   "lesson": "<p>A <b>class</b> bundles data with the functions that use it (called <b>methods</b>):</p>\n<pre>class Rat:\n    def __init__(self, rat_id, mass_g):\n        self.rat_id = rat_id\n        self.mass_g = mass_g\n\n    def mass_kg(self):\n        return self.mass_g / 1000\n\nr = Rat(\"R-07\", 280)\nr.mass_kg()   # 0.28</pre>\n<p><code>__init__</code> runs when you create one, and <code>self</code> is the object itself.</p>",
+   "lesson": "<p>A <b>class</b> bundles data with the functions that use it (called <b>methods</b>):</p>\n<pre>class Rat:\n    def __init__(self, rat_id, mass_g):\n        self.rat_id = rat_id\n        self.mass_g = mass_g\n\n    def mass_kg(self):\n        return self.mass_g / 1000\n\nr = Rat(\"R-07\", 280)\nr.mass_kg()   # 0.28</pre>\n<p><code>__init__</code> (two underscores on each side) runs when you create one, and <code>self</code> is the object itself. Whatever you store on self stays with it.</p>\n<p>You won't write many classes for analysis, and that's fine. You meet them because everything you're about to use is one: a pandas table, a figure, a model. <code>table.columns</code> is data it carries and <code>table.head()</code> is a trick it knows.</p>",
    "task": "Write a class Muscle with name and peak_force_n, and a method specific_tension(csa_cm2) that returns peak force divided by cross-sectional area. Make soleus = Muscle(\"soleus\", 2.4) and print soleus.specific_tension(0.08).",
    "starter": "# class Muscle:\n#     ...\n\n",
    "solution": "class Muscle:\n    def __init__(self, name, peak_force_n):\n        self.name = name\n        self.peak_force_n = peak_force_n\n\n    def specific_tension(self, csa_cm2):\n        return self.peak_force_n / csa_cm2\n\nsoleus = Muscle(\"soleus\", 2.4)\nprint(soleus.specific_tension(0.08))\n",
-   "check": "assert \"Muscle\" in dir(), \"Define a class called Muscle.\"\n_m = Muscle(\"edl\", 3.0)\nassert _m.name == \"edl\" and _m.peak_force_n == 3.0, \"Store name and peak_force_n on self in __init__.\"\nassert abs(_m.specific_tension(0.1) - 30.0) < 1e-9, \"specific_tension(csa) should return peak_force_n / csa.\"\nassert \"soleus\" in dir() and abs(soleus.specific_tension(0.08) - 30.0) < 1e-9, \"Make soleus = Muscle(\\\"soleus\\\", 2.4).\"\nassert \"30\" in __out__, \"Print soleus.specific_tension(0.08).\"\n",
+   "check": "have(\"Muscle\", \"Define a class called Muscle.\")\nif not isinstance(Muscle, type):\n    miss(\"Muscle should be a class: class Muscle: and then its methods, pushed in by 4 spaces.\")\ntry:\n    m = Muscle(\"edl\", 3.0)\nexcept TypeError as e:\n    miss(\"Muscle should take two things when you create one, name and peak_force_n. Check __init__: two underscores each side, and self first.\")\nfor field, want in ((\"name\", \"edl\"), (\"peak_force_n\", 3.0)):\n    if not hasattr(m, field):\n        miss(f\"The muscle forgets its {field}. In __init__, store it on self: self.{field} = ...\")\n    if getattr(m, field) != want:\n        miss(f'After Muscle(\"edl\", 3.0), {field} should be {want!r}. Are the two inputs in the right order?')\nif not hasattr(m, \"specific_tension\"):\n    miss(\"Muscle has no specific_tension yet. Define it inside the class, at the same depth as __init__.\")\ngives('Muscle(\"edl\", 3.0).specific_tension(0.1)', 30.0, tol=1e-6)\ngives('Muscle(\"ta\", 5.0).specific_tension(0.2)', 25.0, tol=1e-6)\nif \"soleus\" not in dir() or not isinstance(soleus, Muscle):\n    miss('The class works. Now summon one: soleus = Muscle(\"soleus\", 2.4)')\nif soleus.name != \"soleus\" or soleus.peak_force_n != 2.4:\n    miss('Make soleus with the name \"soleus\" and a peak force of 2.4.')\nprinted(30, \"Print soleus.specific_tension(0.08).\", tol=1e-6)\n",
    "hints": [
-    "def __init__(self, name, peak_force_n): then self.name = name ...",
-    "def specific_tension(self, csa_cm2): return self.peak_force_n / csa_cm2"
+    "__init__ needs self, name and peak_force_n. Inside, store the last two on self.",
+    "specific_tension needs self and csa_cm2. It can reach the force as self.peak_force_n."
    ],
-   "packages": []
+   "packages": [],
+   "files": {}
   },
   {
    "id": "ledger",
@@ -307,19 +347,22 @@
    "spell": "Living Ledger",
    "title": "pandas: a table that does the work",
    "mentor": "You've read scrolls line by line. A Living Ledger opens the whole scroll at once and already knows which columns are numbers.",
-   "lesson": "<p>In Scroll Reader you looped over rows and converted each number yourself. <b>pandas</b> does both in one line and hands you a <b>DataFrame</b>, a table with named columns:</p>\n<pre>import io\nimport pandas as pd\n\ntext = \"id,mass_g\\nR-01,270\\nR-02,410\\n\"\ndf = pd.read_csv(io.StringIO(text))\n\nlen(df)               # 2, the number of rows\ndf[\"mass_g\"]          # one column, called a Series\ndf[\"mass_g\"].max()    # 410\ndf.dtypes             # what type each column became</pre>\n<p>Look at <code>df.head()</code> and <code>df.dtypes</code> every time you load a file. A number column that shows up as text means something odd is hiding in it. (With a real file it's <code>pd.read_csv(\"rats.csv\")</code>.)</p>\n<p>All the rats in this chapter are made up.</p>",
-   "task": "Load DATA into a DataFrame called df. Store the number of rats in n_rats and the mean soleus mass in mean_mg. Then print df.dtypes and see which columns pandas read as numbers.",
-   "starter": "import io\nimport pandas as pd\n\nDATA = \"\"\"id,sex,group,body_g,soleus_mg\nR-01,F,control,268,131.0\nR-02,F,treated,274,118.5\nR-03,F,control,281,137.2\nR-04,M,control,402,178.4\nR-05,M,treated,395,169.9\nR-06,M,treated,411,174.1\n\"\"\"\n\n",
-   "solution": "import io\nimport pandas as pd\n\nDATA = \"\"\"id,sex,group,body_g,soleus_mg\nR-01,F,control,268,131.0\nR-02,F,treated,274,118.5\nR-03,F,control,281,137.2\nR-04,M,control,402,178.4\nR-05,M,treated,395,169.9\nR-06,M,treated,411,174.1\n\"\"\"\n\ndf = pd.read_csv(io.StringIO(DATA))\nn_rats = len(df)\nmean_mg = df[\"soleus_mg\"].mean()\nprint(n_rats, mean_mg)\nprint(df.dtypes)\n",
-   "check": "import pandas as _pd\nassert \"df\" in dir() and isinstance(df, _pd.DataFrame), \"Make a DataFrame called df with pd.read_csv.\"\nassert \"soleus_mg\" in df.columns, \"df should have the columns from DATA's first line, like soleus_mg.\"\nassert \"n_rats\" in dir() and not isinstance(n_rats, (_pd.Series, _pd.DataFrame)) and n_rats == 6, \"n_rats should be 6. How do you count the items in a list? The same function counts rows.\"\nassert \"mean_mg\" in dir(), \"Now store the mean of the soleus_mg column in mean_mg.\"\nassert not isinstance(mean_mg, (_pd.Series, _pd.DataFrame)), \"mean_mg should be one number. Pick the soleus_mg column first, then take its mean.\"\nassert abs(mean_mg - 151.5167) < 0.01, \"mean_mg should be about 151.52. Did you pick the soleus_mg column?\"\nassert \"float64\" in __out__, \"Print df.dtypes so you can see each column's type.\"\n",
+   "lesson": "<p>In Scroll Reader you looped over rows and converted each number yourself. <b>pandas</b> does both in one line and hands you a <b>DataFrame</b>, a table with named columns:</p>\n<pre>import pandas as pd\n\ndf = pd.read_csv(\"doses.csv\")\n\nlen(df)               # the number of rows\ndf[\"mg\"]              # one column, called a Series\ndf[\"mg\"].max()        # its largest value\ndf.head()             # the first five rows\ndf.dtypes             # what type each column became</pre>\n<p>Look at <code>df.head()</code> and <code>df.dtypes</code> every time you load a file. A number column that shows up as text means something odd is hiding in it.</p>\n<p>When do you want pandas and not NumPy? NumPy is for a block of numbers of one kind, like a force trace. pandas is for a <b>table</b>: columns with names, text next to numbers, and gaps.</p>\n<p>All the rats in this chapter are made up.</p>",
+   "task": "Load rats.csv into a DataFrame called df. Store the number of rats in n_rats and the mean soleus mass in mean_mg. Then print df.dtypes and see which columns pandas read as numbers.",
+   "starter": "import pandas as pd\n\n",
+   "solution": "import pandas as pd\n\ndf = pd.read_csv(\"rats.csv\")\nn_rats = len(df)\nmean_mg = df[\"soleus_mg\"].mean()\nprint(n_rats, mean_mg)\nprint(df.dtypes)\n",
+   "check": "import pandas as _pd\nif not isinstance(have(\"df\"), _pd.DataFrame):\n    miss(\"df should be a table. pd.read_csv makes one from a file's name.\")\nif \"soleus_mg\" not in df.columns:\n    miss(\"df should have the columns from the file's first line, like soleus_mg.\")\nnumber(\"n_rats\", 6, \"n_rats should be 6, one for each row below the header.\")\nnumber(\"mean_mg\", 151.5167, f\"mean_mg is {show(have('mean_mg'))}. The mean of the soleus_mg column is about 151.52. Did you pick that column?\", tol=0.01)\nother = again(\"R-01,F,control,268,131.0\", \"R-01,F,control,268,191.0\")\nif other and same(other.get(\"mean_mg\"), 151.5167, 0.01):\n    miss(\"mean_mg is right for this file, but typed in. Let pandas work it out from the column.\")\nprinted(\"float64\", \"Both numbers are right. Now print df.dtypes so you can see each column's type.\")\n",
    "hints": [
-    "DATA is text, not a file. How did Scroll Reader make text act like a file?",
-    "pd.read_csv takes that wrapped text and gives back the table.",
+    "pd.read_csv takes the file's name, in quotes, and gives back the table.",
+    "The command that counts the items in a list also counts the rows of a table.",
     "Pick a column with its name in square brackets, then call a method on it, the way you did with a NumPy array."
    ],
    "packages": [
     "pandas"
-   ]
+   ],
+   "files": {
+    "rats.csv": "id,sex,group,body_g,soleus_mg\nR-01,F,control,268,131.0\nR-02,F,treated,274,118.5\nR-03,F,control,281,137.2\nR-04,M,control,402,178.4\nR-05,M,treated,395,169.9\nR-06,M,treated,411,174.1\n"
+   }
   },
   {
    "id": "sieve",
@@ -329,9 +372,9 @@
    "mentor": "Most questions are about some of the rats, not all of them. Pour the ledger through a sieve.",
    "lesson": "<p>Remember <code>f[f > 12]</code> from NumPy Arcana? A DataFrame filters the same way. A comparison gives one True or False per row, and the square brackets keep the True rows:</p>\n<pre>df[\"body_g\"] > 300        # False, False, True, ...\nbig = df[df[\"body_g\"] > 300]</pre>\n<p>To combine conditions, use <code>&amp;</code> for \"and\" and <code>|</code> for \"or\", with <b>brackets around each condition</b>:</p>\n<pre>df[(df[\"sex\"] == \"M\") &amp; (df[\"body_g\"] > 400)]</pre>\n<p>The plain words <code>and</code> and <code>or</code> raise an error here, because they want a single True or False and you're giving them a whole column of answers.</p>",
    "task": "Make tf, a DataFrame holding only the treated females. Then store their mean soleus mass in tf_mean and print it.",
-   "starter": "import io\nimport pandas as pd\n\nDATA = \"\"\"id,sex,group,body_g,soleus_mg\nR-01,F,control,268,131.0\nR-02,F,treated,274,118.5\nR-03,M,treated,395,169.9\nR-04,M,control,402,178.4\nR-05,F,treated,259,114.3\nR-06,F,control,281,137.2\nR-07,F,treated,277,121.6\nR-08,M,treated,411,174.1\n\"\"\"\ndf = pd.read_csv(io.StringIO(DATA))\n\n",
-   "solution": "import io\nimport pandas as pd\n\nDATA = \"\"\"id,sex,group,body_g,soleus_mg\nR-01,F,control,268,131.0\nR-02,F,treated,274,118.5\nR-03,M,treated,395,169.9\nR-04,M,control,402,178.4\nR-05,F,treated,259,114.3\nR-06,F,control,281,137.2\nR-07,F,treated,277,121.6\nR-08,M,treated,411,174.1\n\"\"\"\ndf = pd.read_csv(io.StringIO(DATA))\n\ntf = df[(df[\"sex\"] == \"F\") & (df[\"group\"] == \"treated\")]\ntf_mean = tf[\"soleus_mg\"].mean()\nprint(tf_mean)\n",
-   "check": "import pandas as _pd\nassert \"tf\" in dir() and isinstance(tf, _pd.DataFrame), \"Make tf by filtering df. It should still be a table.\"\nassert \"id\" in tf.columns, \"Keep all the columns in tf, just fewer rows.\"\nassert len(tf) > 0, \"tf is empty. Check the spelling and capitals: the values are F and treated.\"\nassert (tf[\"sex\"] == \"F\").all(), \"Some males slipped through the sieve.\"\nassert (tf[\"group\"] == \"treated\").all(), \"Some control rats slipped through the sieve.\"\nassert sorted(tf[\"id\"]) == [\"R-02\", \"R-05\", \"R-07\"], \"tf should hold R-02, R-05 and R-07.\"\nassert \"tf_mean\" in dir() and not isinstance(tf_mean, (_pd.Series, _pd.DataFrame)), \"Store the mean of tf's soleus_mg column in tf_mean, as one number.\"\nassert abs(tf_mean - 118.1333) < 0.01, \"tf_mean should be about 118.13. Take it from tf, not from df.\"\nassert \"118.1\" in __out__, \"Print tf_mean.\"\n",
+   "starter": "import pandas as pd\n\ndf = pd.read_csv(\"rats.csv\")\n\n",
+   "solution": "import pandas as pd\n\ndf = pd.read_csv(\"rats.csv\")\n\ntf = df[(df[\"sex\"] == \"F\") & (df[\"group\"] == \"treated\")]\ntf_mean = tf[\"soleus_mg\"].mean()\nprint(tf_mean)\n",
+   "check": "import pandas as _pd\nif not isinstance(have(\"tf\"), _pd.DataFrame):\n    miss(\"tf should still be a table. Filter the whole df, and pick the soleus_mg column afterwards.\")\nif \"id\" not in tf.columns:\n    miss(\"Keep all the columns in tf, just fewer rows.\")\nif len(tf) == 0:\n    miss(\"tf is empty. Check the spelling and the capitals: the values are F and treated.\")\nif len(tf) == 7 and not (tf[\"sex\"] == \"F\").all():\n    miss(\"That kept rats that are female or treated. You want both at once: & means and, | means or.\")\nif not (tf[\"sex\"] == \"F\").all():\n    miss(\"Some males slipped through the sieve.\")\nif not (tf[\"group\"] == \"treated\").all():\n    miss(\"Some control rats slipped through the sieve.\")\nif sorted(tf[\"id\"]) != [\"R-02\", \"R-05\", \"R-07\"]:\n    miss(\"tf should hold R-02, R-05 and R-07.\")\nnumber(\"tf_mean\", 118.1333, f\"tf_mean is {show(have('tf_mean'))}. The three treated females average about 118.13. Take it from tf, not from df.\", tol=0.01)\nprinted(\"118.1\", \"tf_mean is right. Print it.\")\n",
    "hints": [
     "You need two conditions, and both must be true for a row to stay.",
     "Write each condition alone first and print it. Do the Trues land on the right rats?",
@@ -339,7 +382,10 @@
    ],
    "packages": [
     "pandas"
-   ]
+   ],
+   "files": {
+    "rats.csv": "id,sex,group,body_g,soleus_mg\nR-01,F,control,268,131.0\nR-02,F,treated,274,118.5\nR-03,M,treated,395,169.9\nR-04,M,control,402,178.4\nR-05,F,treated,259,114.3\nR-06,F,control,281,137.2\nR-07,F,treated,277,121.6\nR-08,M,treated,411,174.1\n"
+   }
   },
   {
    "id": "transmute",
@@ -349,8 +395,8 @@
    "mentor": "Lead into gold is a myth. Mass and fibre length into cross-sectional area is Tuesday.",
    "lesson": "<p>Maths on a column happens to every row at once, and assigning to a new name adds a column:</p>\n<pre>df[\"body_kg\"] = df[\"body_g\"] / 1000\ndf[\"ratio\"] = df[\"soleus_mg\"] / df[\"body_g\"]</pre>\n<p>Now a real one. A muscle's strength follows its <b>physiological cross-sectional area</b> (PCSA), which you can't measure with a ruler, so you calculate it:</p>\n<pre>PCSA (cm²) = mass (g) / (density × fibre length (cm))</pre>\n<p>Muscle density is 1.056 g/cm³. The full formula also multiplies by the cosine of the fibre angle, but soleus fibres sit at about 4 degrees, so that changes the answer by well under 1% and we'll leave it out. Peak force divided by PCSA is the <b>specific tension</b>.</p>\n<p>Check your units before you trust a formula. A published value helps: rat soleus PCSA is about 0.07 cm² (Eng and colleagues, 2008).</p>",
    "task": "Add two columns to df: pcsa_cm2 (from the formula, watch the units of soleus_mg) and tension (force_n divided by pcsa_cm2). Then print df.round(3).",
-   "starter": "import io\nimport pandas as pd\n\nDATA = \"\"\"id,soleus_mg,fibre_cm,force_n\nR-01,131.0,1.95,1.42\nR-02,118.5,1.90,1.18\nR-03,178.4,2.10,1.86\nR-04,169.9,2.05,1.71\n\"\"\"\ndf = pd.read_csv(io.StringIO(DATA))\ndensity = 1.056  # g per cubic cm\n\n",
-   "solution": "import io\nimport pandas as pd\n\nDATA = \"\"\"id,soleus_mg,fibre_cm,force_n\nR-01,131.0,1.95,1.42\nR-02,118.5,1.90,1.18\nR-03,178.4,2.10,1.86\nR-04,169.9,2.05,1.71\n\"\"\"\ndf = pd.read_csv(io.StringIO(DATA))\ndensity = 1.056  # g per cubic cm\n\nmass_g = df[\"soleus_mg\"] / 1000\ndf[\"pcsa_cm2\"] = mass_g / (density * df[\"fibre_cm\"])\ndf[\"tension\"] = df[\"force_n\"] / df[\"pcsa_cm2\"]\nprint(df.round(3))\n",
+   "starter": "import pandas as pd\n\ndf = pd.read_csv(\"soleus.csv\")\ndensity = 1.056  # g per cubic cm\n\n",
+   "solution": "import pandas as pd\n\ndf = pd.read_csv(\"soleus.csv\")\ndensity = 1.056  # g per cubic cm\n\nmass_g = df[\"soleus_mg\"] / 1000\ndf[\"pcsa_cm2\"] = mass_g / (density * df[\"fibre_cm\"])\ndf[\"tension\"] = df[\"force_n\"] / df[\"pcsa_cm2\"]\nprint(df.round(3))\n",
    "check": "assert \"pcsa_cm2\" in df.columns, \"Add a column to df called pcsa_cm2.\"\n_want = [0.131 / (1.056 * 1.95), 0.1185 / (1.056 * 1.90), 0.1784 / (1.056 * 2.10), 0.1699 / (1.056 * 2.05)]\n_got = [float(v) for v in df[\"pcsa_cm2\"]]\nassert not all(abs(g / w - 1000) < 1 for g, w in zip(_got, _want)), \"Your PCSA is about 60 cm², bigger than the rat's leg. soleus_mg is in milligrams and the formula wants grams.\"\nassert abs(_got[0] - 0.131 / 1.056 * 1.95) > 1e-6, \"Dividing by density and then multiplying by length isn't the formula. Put brackets around density * length.\"\nassert all(abs(g - w) < 6e-4 for g, w in zip(_got, _want)), \"pcsa_cm2 should start at about 0.064 for R-01. Check it against the formula, one rat by hand.\"\nassert \"tension\" in df.columns, \"PCSA is right. Now add the tension column.\"\nassert all(abs(float(t) - f / w) < 0.3 for t, f, w in zip(df[\"tension\"], [1.42, 1.18, 1.86, 1.71], _want)), \"tension should be about 22.3 for R-01: force_n divided by pcsa_cm2.\"\nassert \"tension\" in __out__, \"Print df.round(3) so you can see your new columns.\"\n",
    "hints": [
     "Turn milligrams into grams first. How many mg in a gram?",
@@ -359,7 +405,10 @@
    ],
    "packages": [
     "pandas"
-   ]
+   ],
+   "files": {
+    "soleus.csv": "id,soleus_mg,fibre_cm,force_n\nR-01,131.0,1.95,1.42\nR-02,118.5,1.90,1.18\nR-03,178.4,2.10,1.86\nR-04,169.9,2.05,1.71\n"
+   }
   },
   {
    "id": "phantoms",
@@ -367,11 +416,11 @@
    "spell": "Banish Phantoms",
    "title": "Missing and broken values",
    "mentor": "Empty cells are phantoms. Ignore them and they haunt your averages. Count them first, then decide.",
-   "lesson": "<p>pandas marks an empty cell as <code>NaN</code> (\"not a number\"), and it skips NaN when it takes a mean. But one stray word in a column turns the <b>whole column into text</b>. <code>pd.to_numeric</code> fixes that, like your <code>to_float</code> from Counter-curse but for every row:</p>\n<pre>s = pd.Series([\"2.5\", \"oops\", \"3.5\"])\ns = pd.to_numeric(s, errors=\"coerce\")   # 2.5, NaN, 3.5\ns.isna().sum()                          # 1 missing</pre>\n<p><code>\"coerce\"</code> turns anything unreadable into NaN without telling you, so always count what you lost.</p>\n<p>To drop rows, say which column matters:</p>\n<pre>df.dropna(subset=[\"mass_g\"])   # only drops rows missing mass_g\ndf.dropna()                    # drops rows missing ANYTHING</pre>\n<p>Don't fill a gap with 0. A zero says the muscle made no force. A gap says you don't know.</p>",
+   "lesson": "<p>pandas marks an empty cell as <code>NaN</code> (\"not a number\"), and it skips NaN when it takes a mean. But one stray word in a column turns the <b>whole column into text</b>. <code>pd.to_numeric</code> fixes that, like your <code>to_float</code> from Counter-curse but for every row:</p>\n<pre>s = pd.Series([\"2.5\", \"oops\", \"3.5\"])   # a column on its own\ns = pd.to_numeric(s, errors=\"coerce\")   # 2.5, NaN, 3.5\ns.isna().sum()                          # 1 missing</pre>\n<p><code>\"coerce\"</code> turns anything unreadable into NaN without telling you, so always count what you lost.</p>\n<p>To drop rows, say which column matters:</p>\n<pre>df.dropna(subset=[\"mass_g\"])   # only drops rows missing mass_g\ndf.dropna()                    # drops rows missing ANYTHING</pre>\n<p>Don't fill a gap with 0. A zero says the muscle made no force. A gap says you don't know.</p>",
    "task": "Turn force_n into real numbers. Store how many are missing in n_missing. Make clean, which drops only the rats with no force_n. Print n_missing and the mean force in clean.",
-   "starter": "import io\nimport pandas as pd\n\nDATA = \"\"\"id,body_g,force_n\nR-01,268,1.42\nR-02,274,\nR-03,281,1.51\nR-04,402,slipped\nR-05,,1.71\nR-06,411,1.88\nR-07,259,N/A\nR-08,277,1.39\n\"\"\"\ndf = pd.read_csv(io.StringIO(DATA))\nprint(df)\n\n",
-   "solution": "import io\nimport pandas as pd\n\nDATA = \"\"\"id,body_g,force_n\nR-01,268,1.42\nR-02,274,\nR-03,281,1.51\nR-04,402,slipped\nR-05,,1.71\nR-06,411,1.88\nR-07,259,N/A\nR-08,277,1.39\n\"\"\"\ndf = pd.read_csv(io.StringIO(DATA))\nprint(df)\n\ndf[\"force_n\"] = pd.to_numeric(df[\"force_n\"], errors=\"coerce\")\nn_missing = df[\"force_n\"].isna().sum()\nclean = df.dropna(subset=[\"force_n\"])\nprint(n_missing, clean[\"force_n\"].mean())\n",
-   "check": "import pandas as _pd\nassert _pd.api.types.is_numeric_dtype(df[\"force_n\"]), \"df's force_n is still text because of the word slipped. Convert it and store it back in df.\"\nassert not (df[\"force_n\"] == 0).any(), \"A zero means the muscle made no force. Leave the gaps as NaN.\"\nassert \"n_missing\" in dir(), \"Count the missing forces and store the number in n_missing.\"\nassert not isinstance(n_missing, (_pd.Series, _pd.DataFrame)), \"n_missing should be one number: count the gaps in the force_n column only.\"\nassert int(n_missing) == 3, \"n_missing should be 3: R-02, R-04 and R-07. Convert the column before you count.\"\nassert \"clean\" in dir() and isinstance(clean, _pd.DataFrame), \"Now make clean, a table without the rats that have no force.\"\nassert not clean[\"force_n\"].isna().any(), \"clean still has rows with no force_n.\"\nassert \"R-05\" in list(clean[\"id\"]), \"You lost R-05. It's missing a body mass, but its force is fine. Tell dropna which column matters.\"\nassert sorted(clean[\"id\"]) == [\"R-01\", \"R-03\", \"R-05\", \"R-06\", \"R-08\"], \"clean should keep R-01, R-03, R-05, R-06 and R-08.\"\nassert \"1.58\" in __out__, \"Print n_missing and the mean of clean's force_n (about 1.58).\"\n",
+   "starter": "import pandas as pd\n\ndf = pd.read_csv(\"forces.csv\")\nprint(df)\n\n",
+   "solution": "import pandas as pd\n\ndf = pd.read_csv(\"forces.csv\")\nprint(df)\n\ndf[\"force_n\"] = pd.to_numeric(df[\"force_n\"], errors=\"coerce\")\nn_missing = df[\"force_n\"].isna().sum()\nclean = df.dropna(subset=[\"force_n\"])\nprint(n_missing, clean[\"force_n\"].mean())\n",
+   "check": "import pandas as _pd\nassert _pd.api.types.is_numeric_dtype(df[\"force_n\"]), \"df's force_n is still text because of the word slipped. Convert it and store it back in df.\"\nassert not (df[\"force_n\"] == 0).any(), \"A zero means the muscle made no force. Leave the gaps as NaN.\"\nnumber(\"n_missing\", 3, f\"n_missing is {show(have('n_missing'))}. R-02, R-04 and R-07 have no readable force, so it should be 3. Convert the column before you count.\")\nif have(\"clean\") is None:\n    miss(\"clean is None. With inplace=True, dropna changes df itself and gives nothing back. Leave that part out.\")\nassert isinstance(clean, _pd.DataFrame), \"clean should be a table: df without the rats that have no force.\"\nassert not clean[\"force_n\"].isna().any(), \"clean still has rows with no force_n.\"\nassert \"R-05\" in list(clean[\"id\"]), \"You lost R-05. It's missing a body mass, but its force is fine. Tell dropna which column matters.\"\nassert sorted(clean[\"id\"]) == [\"R-01\", \"R-03\", \"R-05\", \"R-06\", \"R-08\"], \"clean should keep R-01, R-03, R-05, R-06 and R-08.\"\nassert \"1.58\" in __out__, \"Print n_missing and the mean of clean's force_n (about 1.58).\"\n",
    "hints": [
     "Three steps, in order: convert, count, drop.",
     "Converting gives you a new column. Assign it back to df[\"force_n\"] or nothing changes.",
@@ -379,7 +428,10 @@
    ],
    "packages": [
     "pandas"
-   ]
+   ],
+   "files": {
+    "forces.csv": "id,body_g,force_n\nR-01,268,1.42\nR-02,274,\nR-03,281,1.51\nR-04,402,slipped\nR-05,,1.71\nR-06,411,1.88\nR-07,259,N/A\nR-08,277,1.39\n"
+   }
   },
   {
    "id": "gathering",
@@ -389,8 +441,8 @@
    "mentor": "You did the Sorting Ritual by hand, so you know what happens inside this charm. Now you've earned the short version.",
    "lesson": "<p><code>groupby</code> splits the rows, runs a summary on each group and puts the answers in a table:</p>\n<pre>df.groupby(\"sex\")[\"mass_g\"].mean()</pre>\n<p>Pass a list to split by two things, and use <code>agg</code> to ask for several summaries:</p>\n<pre>df.groupby([\"sex\", \"diet\"])[\"mass_g\"].agg([\"count\", \"mean\", \"std\"])</pre>\n<p>The result is a DataFrame, so you can add columns to it like any other.</p>\n<p><b>A trap:</b> pandas and NumPy disagree on standard deviation. pandas divides by n&nbsp;-&nbsp;1, which is what you want for a sample of animals. <code>np.std</code> divides by n unless you add <code>ddof=1</code>. With 3 rats per group, that makes <code>np.std</code> come out 18% smaller.</p>",
    "task": "Make summary: group df by sex and group (in that order), with the count, mean and std of tension. Then add a column called sem, the standard error: std divided by the square root of count. Print summary.round(2).",
-   "starter": "import io\nimport pandas as pd\n\nDATA = \"\"\"id,sex,group,tension\nR-01,F,control,22.3\nR-02,F,control,23.1\nR-03,F,control,21.8\nR-04,F,treated,19.9\nR-05,F,treated,18.7\nR-06,F,treated,20.4\nR-07,F,treated,19.2\nR-08,M,control,23.4\nR-09,M,control,22.6\nR-10,M,control,24.1\nR-11,M,treated,22.0\nR-12,M,treated,21.1\nR-13,M,treated,22.9\n\"\"\"\ndf = pd.read_csv(io.StringIO(DATA))\n\n",
-   "solution": "import io\nimport pandas as pd\n\nDATA = \"\"\"id,sex,group,tension\nR-01,F,control,22.3\nR-02,F,control,23.1\nR-03,F,control,21.8\nR-04,F,treated,19.9\nR-05,F,treated,18.7\nR-06,F,treated,20.4\nR-07,F,treated,19.2\nR-08,M,control,23.4\nR-09,M,control,22.6\nR-10,M,control,24.1\nR-11,M,treated,22.0\nR-12,M,treated,21.1\nR-13,M,treated,22.9\n\"\"\"\ndf = pd.read_csv(io.StringIO(DATA))\n\nsummary = df.groupby([\"sex\", \"group\"])[\"tension\"].agg([\"count\", \"mean\", \"std\"])\nsummary[\"sem\"] = summary[\"std\"] / summary[\"count\"] ** 0.5\nprint(summary.round(2))\n",
+   "starter": "import pandas as pd\n\ndf = pd.read_csv(\"tension.csv\")\n\n",
+   "solution": "import pandas as pd\n\ndf = pd.read_csv(\"tension.csv\")\n\nsummary = df.groupby([\"sex\", \"group\"])[\"tension\"].agg([\"count\", \"mean\", \"std\"])\nsummary[\"sem\"] = summary[\"std\"] / summary[\"count\"] ** 0.5\nprint(summary.round(2))\n",
    "check": "import pandas as _pd\nassert \"summary\" in dir() and isinstance(summary, _pd.DataFrame), \"summary should be a table. Ask for all three summaries at once with agg.\"\n_s = summary.reset_index()\nassert \"sex\" in _s.columns and \"group\" in _s.columns, \"Split by both sex and group. groupby takes a list of column names.\"\nassert len(_s) == 4, \"summary should have 4 rows, one for each mix of sex and group.\"\nassert all(c in _s.columns for c in [\"count\", \"mean\", \"std\"]), \"summary needs columns named count, mean and std. Pick the tension column with single square brackets before agg.\"\n_s = _s.set_index([\"sex\", \"group\"])\nassert [int(_s.loc[k, \"count\"]) for k in [(\"F\", \"control\"), (\"F\", \"treated\"), (\"M\", \"control\"), (\"M\", \"treated\")]] == [3, 4, 3, 3], \"The counts should be 3, 4, 3 and 3.\"\nassert abs(_s.loc[(\"F\", \"treated\"), \"mean\"] - 19.55) < 0.01, \"Treated females should average 19.55.\"\nassert abs(_s.loc[(\"F\", \"treated\"), \"std\"] - 0.7506) < 0.001, \"Treated females should have a std of about 0.75, the n - 1 version.\"\nassert \"sem\" in _s.columns, \"The groups are right. Now add the sem column to summary.\"\nassert abs(_s.loc[(\"F\", \"treated\"), \"sem\"] - 0.3753) < 0.001 and abs(_s.loc[(\"F\", \"control\"), \"sem\"] - 0.3786) < 0.001, \"For treated females sem should be about 0.375: std divided by the square root of 4.\"\nassert \"sem\" in __out__, \"Print summary.round(2).\"\n",
    "hints": [
     "Start with one split and one summary, print it, then build up.",
@@ -399,7 +451,10 @@
    ],
    "packages": [
     "pandas"
-   ]
+   ],
+   "files": {
+    "tension.csv": "id,sex,group,tension\nR-01,F,control,22.3\nR-02,F,control,23.1\nR-03,F,control,21.8\nR-04,F,treated,19.9\nR-05,F,treated,18.7\nR-06,F,treated,20.4\nR-07,F,treated,19.2\nR-08,M,control,23.4\nR-09,M,control,22.6\nR-10,M,control,24.1\nR-11,M,treated,22.0\nR-12,M,treated,21.1\nR-13,M,treated,22.9\n"
+   }
   },
   {
    "id": "echoes",
@@ -409,8 +464,8 @@
    "mentor": "Shout once in a cave and you hear it five times. That's one shout. Some papers would call it n = 5.",
    "lesson": "<p>If you test one rat five times, you have five numbers and <b>one rat</b>. Trials from the same animal resemble each other, so counting them as separate animals makes n look bigger and your error bars look smaller than they really are. It's called <b>pseudoreplication</b>, and reviewers look for it.</p>\n<p>The simplest fix is to average each rat first, then compare rats:</p>\n<pre>per_day = steps.groupby([\"person\", \"team\"])[\"steps\"].mean().reset_index()</pre>\n<p>Grouping by both keeps the team label next to each person. <code>reset_index()</code> turns the group labels back into normal columns, so you can group again.</p>\n<p>(There are models that use every trial and still count the animals properly, called mixed models. Averaging is where to start.)</p>",
    "task": "Make per_rat, a DataFrame with one row per rat and the columns id, sex and force_n (that rat's mean). Then make by_sex, the mean force for each sex, calculated from per_rat. Print len(per_rat), your real n, and by_sex.",
-   "starter": "import io\nimport pandas as pd\n\nDATA = \"\"\"id,sex,trial,force_n\nR-01,F,1,1.40\nR-01,F,2,1.44\nR-01,F,3,1.42\nR-02,F,1,1.20\nR-02,F,2,1.24\nR-03,F,1,1.60\nR-03,F,2,1.62\nR-03,F,3,1.58\nR-03,F,4,1.61\nR-03,F,5,1.59\nR-04,M,1,1.80\nR-04,M,2,1.84\nR-05,M,1,2.00\nR-05,M,2,2.02\nR-05,M,3,1.98\nR-05,M,4,2.04\nR-06,M,1,1.90\nR-06,M,2,1.88\nR-06,M,3,1.92\n\"\"\"\ntrials = pd.read_csv(io.StringIO(DATA))\n\n# The tempting way, for comparison:\nprint(len(trials), \"rows\")\nprint(trials.groupby(\"sex\")[\"force_n\"].mean())\n\n",
-   "solution": "import io\nimport pandas as pd\n\nDATA = \"\"\"id,sex,trial,force_n\nR-01,F,1,1.40\nR-01,F,2,1.44\nR-01,F,3,1.42\nR-02,F,1,1.20\nR-02,F,2,1.24\nR-03,F,1,1.60\nR-03,F,2,1.62\nR-03,F,3,1.58\nR-03,F,4,1.61\nR-03,F,5,1.59\nR-04,M,1,1.80\nR-04,M,2,1.84\nR-05,M,1,2.00\nR-05,M,2,2.02\nR-05,M,3,1.98\nR-05,M,4,2.04\nR-06,M,1,1.90\nR-06,M,2,1.88\nR-06,M,3,1.92\n\"\"\"\ntrials = pd.read_csv(io.StringIO(DATA))\n\n# The tempting way, for comparison:\nprint(len(trials), \"rows\")\nprint(trials.groupby(\"sex\")[\"force_n\"].mean())\n\nper_rat = trials.groupby([\"id\", \"sex\"])[\"force_n\"].mean().reset_index()\nby_sex = per_rat.groupby(\"sex\")[\"force_n\"].mean()\nprint(len(per_rat))\nprint(by_sex)\n",
+   "starter": "import pandas as pd\n\ntrials = pd.read_csv(\"trials.csv\")\n\n# The tempting way, for comparison:\nprint(len(trials), \"rows\")\nprint(trials.groupby(\"sex\")[\"force_n\"].mean())\n\n",
+   "solution": "import pandas as pd\n\ntrials = pd.read_csv(\"trials.csv\")\n\n# The tempting way, for comparison:\nprint(len(trials), \"rows\")\nprint(trials.groupby(\"sex\")[\"force_n\"].mean())\n\nper_rat = trials.groupby([\"id\", \"sex\"])[\"force_n\"].mean().reset_index()\nby_sex = per_rat.groupby(\"sex\")[\"force_n\"].mean()\nprint(len(per_rat))\nprint(by_sex)\n",
    "check": "import pandas as _pd\nassert \"per_rat\" in dir(), \"Start with per_rat: average each rat's trials.\"\nassert isinstance(per_rat, _pd.DataFrame), \"per_rat should be a normal table. reset_index() turns the group labels back into columns.\"\nassert len(per_rat) == 6, \"per_rat should have 6 rows, one per rat.\"\nassert all(c in per_rat.columns for c in [\"id\", \"sex\", \"force_n\"]), \"per_rat needs id, sex and force_n as normal columns. Group by both id and sex, then reset_index().\"\n_p = per_rat.set_index(\"id\")[\"force_n\"]\nassert abs(_p[\"R-01\"] - 1.42) < 1e-6 and abs(_p[\"R-05\"] - 2.01) < 1e-6, \"Each force_n should be that rat's mean: 1.42 for R-01 and 2.01 for R-05.\"\nassert \"by_sex\" in dir(), \"per_rat is right. Now average the rats within each sex and call it by_sex.\"\n_b = by_sex\nif isinstance(_b, _pd.DataFrame):\n    _b = _b.set_index(\"sex\") if \"sex\" in _b.columns else _b\n    assert \"force_n\" in _b.columns, \"by_sex should hold the mean force_n for each sex.\"\n    _b = _b[\"force_n\"]\nassert \"F\" in _b and \"M\" in _b, \"by_sex should have one value for F and one for M.\"\nassert abs(_b[\"F\"] - 1.47) > 1e-6, \"1.47 is the trial average, where R-03 got five votes. Calculate by_sex from per_rat.\"\nassert abs(_b[\"F\"] - 1.413333) < 1e-4 and abs(_b[\"M\"] - 1.91) < 1e-4, \"by_sex should be about 1.413 for F and 1.910 for M.\"\nimport re as _re\nassert _re.search(r\"\\b6\\b\", __out__) and \"1.41\" in __out__, \"Print len(per_rat) and by_sex, and compare them with the tempting way.\"\n",
    "hints": [
     "You need two groupbys: the first gets you from trials to rats, the second from rats to sexes.",
@@ -419,7 +474,10 @@
    ],
    "packages": [
     "pandas"
-   ]
+   ],
+   "files": {
+    "trials.csv": "id,sex,trial,force_n\nR-01,F,1,1.40\nR-01,F,2,1.44\nR-01,F,3,1.42\nR-02,F,1,1.20\nR-02,F,2,1.24\nR-03,F,1,1.60\nR-03,F,2,1.62\nR-03,F,3,1.58\nR-03,F,4,1.61\nR-03,F,5,1.59\nR-04,M,1,1.80\nR-04,M,2,1.84\nR-05,M,1,2.00\nR-05,M,2,2.02\nR-05,M,3,1.98\nR-05,M,4,2.04\nR-06,M,1,1.90\nR-06,M,2,1.88\nR-06,M,3,1.92\n"
+   }
   },
   {
    "id": "binding",
@@ -429,9 +487,9 @@
    "mentor": "The animal records live in one book and the force readings in another. Bind them by name, and see who goes missing.",
    "lesson": "<p><code>merge</code> matches rows from two tables using a column they share:</p>\n<pre>both = pd.merge(people, scores, on=\"name\", how=\"left\")</pre>\n<p><code>how</code> decides who survives:</p>\n<ul><li><code>\"inner\"</code> (the default) keeps only names found in both tables. Everyone else <b>vanishes without a warning</b>.</li>\n<li><code>\"left\"</code> keeps every row of the first table and puts NaN where the second has no match.</li></ul>\n<p>Two habits save you a lot of pain: check <code>len()</code> before and after, and add <code>validate=\"one_to_one\"</code>, which raises an error if a name appears twice.</p>",
    "task": "Make full by merging animals with forces on id, keeping every animal. Then make missing, a list of the ids that have no force reading, and print it.",
-   "starter": "import io\nimport pandas as pd\n\nANIMALS = \"\"\"id,sex,group\nR-01,F,control\nR-02,F,treated\nR-03,F,control\nR-04,M,treated\nR-05,M,control\nR-06,M,treated\n\"\"\"\nFORCES = \"\"\"id,force_n\nR-05,1.86\nR-01,1.42\nR-03,1.51\nR-06,1.71\n\"\"\"\nanimals = pd.read_csv(io.StringIO(ANIMALS))\nforces = pd.read_csv(io.StringIO(FORCES))\n\n",
-   "solution": "import io\nimport pandas as pd\n\nANIMALS = \"\"\"id,sex,group\nR-01,F,control\nR-02,F,treated\nR-03,F,control\nR-04,M,treated\nR-05,M,control\nR-06,M,treated\n\"\"\"\nFORCES = \"\"\"id,force_n\nR-05,1.86\nR-01,1.42\nR-03,1.51\nR-06,1.71\n\"\"\"\nanimals = pd.read_csv(io.StringIO(ANIMALS))\nforces = pd.read_csv(io.StringIO(FORCES))\n\nfull = pd.merge(animals, forces, on=\"id\", how=\"left\", validate=\"one_to_one\")\nmissing = list(full[full[\"force_n\"].isna()][\"id\"])\nprint(missing)\n",
-   "check": "import pandas as _pd\nassert \"full\" in dir() and isinstance(full, _pd.DataFrame), \"Make full with pd.merge.\"\nassert all(c in full.columns for c in [\"id\", \"sex\", \"group\", \"force_n\"]), \"full should have id, sex, group and force_n. Merge on the id column.\"\nassert len(full) != 4, \"Only 4 rats survived, and pandas didn't say a word about the other two. Which how keeps every animal?\"\nassert len(full) == 6, \"full should have 6 rows, one per animal.\"\nassert abs(float(full.set_index(\"id\").loc[\"R-05\", \"force_n\"]) - 1.86) < 1e-9, \"R-05 should have a force of 1.86. Match on id, not on row order.\"\nassert \"missing\" in dir(), \"full is right. Now find the rats whose force_n is NaN and call the list missing.\"\nassert not isinstance(missing, _pd.DataFrame), \"missing should be only the ids. Pick the id column from your filtered rows.\"\nassert not isinstance(missing, str) and hasattr(missing, \"__iter__\"), \"missing should be a list of ids.\"\nassert sorted(str(m) for m in missing) == [\"R-02\", \"R-04\"], \"Two rats have no reading. Filter full with isna() on force_n, then take their ids.\"\nassert \"R-02\" in __out__ and \"R-04\" in __out__, \"Print missing.\"\n",
+   "starter": "import pandas as pd\n\nanimals = pd.read_csv(\"animals.csv\")\nforces = pd.read_csv(\"forces.csv\")\n\n",
+   "solution": "import pandas as pd\n\nanimals = pd.read_csv(\"animals.csv\")\nforces = pd.read_csv(\"forces.csv\")\n\nfull = pd.merge(animals, forces, on=\"id\", how=\"left\", validate=\"one_to_one\")\nmissing = list(full[full[\"force_n\"].isna()][\"id\"])\nprint(missing)\n",
+   "check": "import pandas as _pd\nassert isinstance(have(\"full\"), _pd.DataFrame), \"full should be a table. pd.merge makes it from the two you have.\"\nassert all(c in full.columns for c in [\"id\", \"sex\", \"group\", \"force_n\"]), \"full should have id, sex, group and force_n. Merge on the id column.\"\nassert len(full) != 4, \"Only 4 rats survived, and pandas didn't say a word about the other two. Which how keeps every animal?\"\nassert len(full) == 6, \"full should have 6 rows, one per animal.\"\nassert abs(float(full.set_index(\"id\").loc[\"R-05\", \"force_n\"]) - 1.86) < 1e-9, \"R-05 should have a force of 1.86. Match on id, not on row order.\"\nassert \"missing\" in dir(), \"full is right. Now find the rats whose force_n is NaN and call the list missing.\"\nassert not isinstance(missing, _pd.DataFrame), \"missing should be only the ids. Pick the id column from your filtered rows.\"\nassert not isinstance(missing, str) and hasattr(missing, \"__iter__\"), \"missing should be a list of ids.\"\nassert sorted(str(m) for m in missing) == [\"R-02\", \"R-04\"], \"Two rats have no reading. Filter full with isna() on force_n, then take their ids.\"\nassert \"R-02\" in __out__ and \"R-04\" in __out__, \"Print missing.\"\n",
    "hints": [
     "Which table has everyone in it? That one goes first.",
     "isna() from Banish Phantoms gives True for the rats you're after. Use it as a sieve.",
@@ -439,7 +497,11 @@
    ],
    "packages": [
     "pandas"
-   ]
+   ],
+   "files": {
+    "animals.csv": "id,sex,group\nR-01,F,control\nR-02,F,treated\nR-03,F,control\nR-04,M,treated\nR-05,M,control\nR-06,M,treated\n",
+    "forces.csv": "id,force_n\nR-05,1.86\nR-01,1.42\nR-03,1.51\nR-06,1.71\n"
+   }
   },
   {
    "id": "ledgertrial",
@@ -447,10 +509,10 @@
    "spell": "The Loremaster's Trial",
    "title": "Project: raw files to results table",
    "mentor": "No new magic today. Two messy files, one question, and every spell in this chapter. I'll be over here, pretending not to watch.",
-   "lesson": "<p><b>The question:</b> does the treatment change specific tension, and does the answer look different in females and males?</p>\n<p>You have two files. <code>ANIMALS</code> has one row per rat. <code>TRIALS</code> has several force readings per rat, and somebody typed notes into the force column.</p>\n<p>Build it in stages and cast after each one. The checker tells you which stage to look at next.</p>\n<ul><li><b>Stage 1, per_rat:</b> load the trials, clean force_n, drop the bad trials, and average down to one row per rat (id and force_n).</li>\n<li><b>Stage 2, full:</b> join per_rat to the animals, then add <code>pcsa_cm2</code> and <code>tension</code> as in Transmutation.</li>\n<li><b>Stage 3, results:</b> the count, mean and std of tension for each sex and group.</li></ul>\n<p>Before you start, say what you expect results to look like. How many rows? What size of number? Then you'll know if it's wrong. And once it passes, answer the question out loud in one sentence, the way you'd say it in group meeting.</p>",
+   "lesson": "<p><b>The question:</b> does the treatment change specific tension, and does the answer look different in females and males?</p>\n<p>You have two files. <code>animals.csv</code> has one row per rat. <code>trials.csv</code> has several force readings per rat, and somebody typed notes into the force column.</p>\n<p>Build it in stages and cast after each one. The checker tells you which stage to look at next.</p>\n<ul><li><b>Stage 1, per_rat:</b> load the trials, clean force_n, drop the bad trials, and average down to one row per rat (id and force_n).</li>\n<li><b>Stage 2, full:</b> join per_rat to the animals, then add <code>pcsa_cm2</code> and <code>tension</code> as in Transmutation.</li>\n<li><b>Stage 3, results:</b> the count, mean and std of tension for each sex and group.</li></ul>\n<p>Before you start, say what you expect results to look like. How many rows? What size of number? Then you'll know if it's wrong. And once it passes, answer the question out loud in one sentence, the way you'd say it in group meeting.</p>",
    "task": "Build per_rat, full and results as described in the three stages, then print results.round(2). One rat never gave a usable reading, so your counts should add up to one less than the number of animals.",
-   "starter": "import io\nimport pandas as pd\n\nANIMALS = \"\"\"id,sex,group,soleus_mg,fibre_cm\nR-01,F,control,131.0,1.95\nR-02,F,control,137.2,1.98\nR-03,F,control,128.6,1.92\nR-04,F,treated,118.5,1.90\nR-05,F,treated,114.3,1.88\nR-06,F,treated,121.6,1.93\nR-07,M,control,178.4,2.10\nR-08,M,control,183.0,2.12\nR-09,M,control,175.7,2.08\nR-10,M,treated,169.9,2.05\nR-11,M,treated,174.1,2.09\nR-12,M,treated,171.2,2.06\n\"\"\"\nTRIALS = \"\"\"id,trial,force_n\nR-01,1,1.41\nR-01,2,1.45\nR-02,1,1.52\nR-02,2,slipped\nR-02,3,1.50\nR-03,1,1.38\nR-04,1,1.17\nR-04,2,1.15\nR-04,3,1.19\nR-05,1,1.08\nR-05,2,\nR-06,1,1.21\nR-06,2,1.23\nR-07,1,1.88\nR-07,2,1.84\nR-08,1,1.93\nR-09,1,1.82\nR-09,2,1.79\nR-09,3,1.85\nR-10,1,1.70\nR-10,2,1.72\nR-11,1,slipped\nR-11,2,\nR-12,1,1.69\nR-12,2,1.73\n\"\"\"\n\ndensity = 1.056  # g per cubic cm\n\n# Stage 1: per_rat\n\n\n# Stage 2: full\n\n\n# Stage 3: results\n\n",
-   "solution": "import io\nimport pandas as pd\n\nANIMALS = \"\"\"id,sex,group,soleus_mg,fibre_cm\nR-01,F,control,131.0,1.95\nR-02,F,control,137.2,1.98\nR-03,F,control,128.6,1.92\nR-04,F,treated,118.5,1.90\nR-05,F,treated,114.3,1.88\nR-06,F,treated,121.6,1.93\nR-07,M,control,178.4,2.10\nR-08,M,control,183.0,2.12\nR-09,M,control,175.7,2.08\nR-10,M,treated,169.9,2.05\nR-11,M,treated,174.1,2.09\nR-12,M,treated,171.2,2.06\n\"\"\"\nTRIALS = \"\"\"id,trial,force_n\nR-01,1,1.41\nR-01,2,1.45\nR-02,1,1.52\nR-02,2,slipped\nR-02,3,1.50\nR-03,1,1.38\nR-04,1,1.17\nR-04,2,1.15\nR-04,3,1.19\nR-05,1,1.08\nR-05,2,\nR-06,1,1.21\nR-06,2,1.23\nR-07,1,1.88\nR-07,2,1.84\nR-08,1,1.93\nR-09,1,1.82\nR-09,2,1.79\nR-09,3,1.85\nR-10,1,1.70\nR-10,2,1.72\nR-11,1,slipped\nR-11,2,\nR-12,1,1.69\nR-12,2,1.73\n\"\"\"\n\ndensity = 1.056  # g per cubic cm\n\n# Stage 1: per_rat\ntrials = pd.read_csv(io.StringIO(TRIALS))\ntrials[\"force_n\"] = pd.to_numeric(trials[\"force_n\"], errors=\"coerce\")\ngood = trials.dropna(subset=[\"force_n\"])\nper_rat = good.groupby(\"id\")[\"force_n\"].mean().reset_index()\n\n# Stage 2: full\nanimals = pd.read_csv(io.StringIO(ANIMALS))\nfull = pd.merge(animals, per_rat, on=\"id\", how=\"left\", validate=\"one_to_one\")\nprint(\"No reading:\", list(full[full[\"force_n\"].isna()][\"id\"]))\nfull[\"pcsa_cm2\"] = full[\"soleus_mg\"] / 1000 / (density * full[\"fibre_cm\"])\nfull[\"tension\"] = full[\"force_n\"] / full[\"pcsa_cm2\"]\n\n# Stage 3: results\nresults = full.groupby([\"sex\", \"group\"])[\"tension\"].agg([\"count\", \"mean\", \"std\"])\nprint(results.round(2))\n",
+   "starter": "import pandas as pd\n\ndensity = 1.056  # g per cubic cm\n\n# Stage 1: per_rat\n\n\n# Stage 2: full\n\n\n# Stage 3: results\n\n",
+   "solution": "import pandas as pd\n\ndensity = 1.056  # g per cubic cm\n\n# Stage 1: per_rat\ntrials = pd.read_csv(\"trials.csv\")\ntrials[\"force_n\"] = pd.to_numeric(trials[\"force_n\"], errors=\"coerce\")\ngood = trials.dropna(subset=[\"force_n\"])\nper_rat = good.groupby(\"id\")[\"force_n\"].mean().reset_index()\n\n# Stage 2: full\nanimals = pd.read_csv(\"animals.csv\")\nfull = pd.merge(animals, per_rat, on=\"id\", how=\"left\", validate=\"one_to_one\")\nprint(\"No reading:\", list(full[full[\"force_n\"].isna()][\"id\"]))\nfull[\"pcsa_cm2\"] = full[\"soleus_mg\"] / 1000 / (density * full[\"fibre_cm\"])\nfull[\"tension\"] = full[\"force_n\"] / full[\"pcsa_cm2\"]\n\n# Stage 3: results\nresults = full.groupby([\"sex\", \"group\"])[\"tension\"].agg([\"count\", \"mean\", \"std\"])\nprint(results.round(2))\n",
    "check": "import pandas as _pd\nassert \"per_rat\" in dir(), \"Stage 1: make per_rat, one row per rat with its mean force.\"\nassert isinstance(per_rat, _pd.DataFrame), \"Stage 1: per_rat should be a normal table with id and force_n columns. See Silence the Echoes.\"\nassert \"id\" in per_rat.columns and \"force_n\" in per_rat.columns, \"Stage 1: per_rat needs id and force_n as normal columns.\"\n_p = per_rat.dropna(subset=[\"force_n\"])\nassert _p[\"id\"].is_unique, \"Stage 1: some rats appear more than once in per_rat. One rat, one row.\"\nassert not (_p[\"force_n\"] == 0).any(), \"Stage 1: a bad trial isn't a force of zero. Drop it.\"\nassert len(_p) == 11, \"Stage 1: 11 rats should have a usable force. R-11 has none.\"\n_p = _p.set_index(\"id\")[\"force_n\"]\nassert abs(_p[\"R-02\"] - 1.51) < 1e-6 and abs(_p[\"R-04\"] - 1.17) < 1e-6, \"Stage 1: R-02 should average 1.51 and R-04 should average 1.17.\"\nassert \"full\" in dir() and isinstance(full, _pd.DataFrame), \"Stage 1 done! Stage 2: join per_rat to the animals and call it full.\"\nassert all(c in full.columns for c in [\"id\", \"sex\", \"group\", \"force_n\"]), \"Stage 2: full should have the animals' columns plus force_n. Merge on id.\"\nassert full[\"id\"].is_unique and len(full) in (11, 12), \"Stage 2: full should have one row per rat.\"\nassert \"pcsa_cm2\" in full.columns, \"Stage 2: the join worked. Now add pcsa_cm2.\"\n_f = full.set_index(\"id\")\nassert not 50 < _f.loc[\"R-01\", \"pcsa_cm2\"] < 80, \"Stage 2: that PCSA is 1000 times too big. Milligrams again.\"\nassert abs(_f.loc[\"R-01\", \"pcsa_cm2\"] - 0.063617) < 6e-4, \"Stage 2: R-01's pcsa_cm2 should be about 0.064.\"\nassert \"tension\" in full.columns, \"Stage 2: pcsa_cm2 is right. Now add tension.\"\nassert abs(_f.loc[\"R-01\", \"tension\"] - 22.4783) < 0.3, \"Stage 2: R-01's tension should be about 22.48, force_n divided by pcsa_cm2.\"\nassert \"results\" in dir() and isinstance(results, _pd.DataFrame), \"Stage 2 done! Stage 3: summarise tension by sex and group, and call the table results.\"\n_r = results.reset_index()\nassert \"sex\" in _r.columns and \"group\" in _r.columns and len(_r) == 4, \"Stage 3: results should have 4 rows, one for each mix of sex and group.\"\nassert all(c in _r.columns for c in [\"count\", \"mean\", \"std\"]), \"Stage 3: results needs columns named count, mean and std.\"\n_r = _r.set_index([\"sex\", \"group\"])\n_k = [(\"F\", \"control\"), (\"F\", \"treated\"), (\"M\", \"control\"), (\"M\", \"treated\")]\nassert [int(_r.loc[k, \"count\"]) for k in _k] == [3, 3, 3, 2], \"Stage 3: the counts should be 3, 3, 3 and 2, because n is rats.\"\nassert all(abs(_r.loc[k, \"mean\"] - m) < 0.1 for k, m in zip(_k, [22.4158, 19.6721, 23.1612, 21.7582])), \"Stage 3: the counts are right but the means are off. Are you summarising tension, from full?\"\nassert abs(_r.loc[(\"F\", \"control\"), \"std\"] - 0.6297) < 0.05, \"Stage 3: use pandas' own std, the n - 1 version.\"\nassert \"std\" in __out__, \"The table is right. Print results.round(2) so you can read it.\"\n",
    "hints": [
     "Stage 1 is Banish Phantoms, then Silence the Echoes. Clean first, average second.",
@@ -461,7 +523,11 @@
    "packages": [
     "pandas"
    ],
-   "reveal_after": 10
+   "reveal_after": 10,
+   "files": {
+    "animals.csv": "id,sex,group,soleus_mg,fibre_cm\nR-01,F,control,131.0,1.95\nR-02,F,control,137.2,1.98\nR-03,F,control,128.6,1.92\nR-04,F,treated,118.5,1.90\nR-05,F,treated,114.3,1.88\nR-06,F,treated,121.6,1.93\nR-07,M,control,178.4,2.10\nR-08,M,control,183.0,2.12\nR-09,M,control,175.7,2.08\nR-10,M,treated,169.9,2.05\nR-11,M,treated,174.1,2.09\nR-12,M,treated,171.2,2.06\n",
+    "trials.csv": "id,trial,force_n\nR-01,1,1.41\nR-01,2,1.45\nR-02,1,1.52\nR-02,2,slipped\nR-02,3,1.50\nR-03,1,1.38\nR-04,1,1.17\nR-04,2,1.15\nR-04,3,1.19\nR-05,1,1.08\nR-05,2,\nR-06,1,1.21\nR-06,2,1.23\nR-07,1,1.88\nR-07,2,1.84\nR-08,1,1.93\nR-09,1,1.82\nR-09,2,1.79\nR-09,3,1.85\nR-10,1,1.70\nR-10,2,1.72\nR-11,1,slipped\nR-11,2,\nR-12,1,1.69\nR-12,2,1.73\n"
+   }
   }
  ]
 }

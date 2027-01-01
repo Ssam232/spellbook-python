@@ -9,51 +9,19 @@ let ready = null;
 function boot() {
   if (!ready) {
     ready = (async () => {
+      // the runner is shared with the lesson checks in CI, so it lives in its own file
+      const source = fetch("../py/runner.py", { cache: "no-cache" });
       importScripts(INDEX_URL + "pyodide.js");
       pyodide = await loadPyodide({ indexURL: INDEX_URL });
-      await pyodide.runPythonAsync(`
-import sys, io, traceback
-
-def __spellbook_run(code, check):
-    if not isinstance(check, str):  # JS null/undefined arrive as jsnull, not None
-        check = None
-    ns = {"__name__": "__main__"}
-    buf = io.StringIO()
-    old_out, old_err = sys.stdout, sys.stderr
-    sys.stdout = sys.stderr = buf
-    error = None
-    try:
-        exec(compile(code, "<your spell>", "exec"), ns)
-    except Exception:
-        etype, evalue, tb = sys.exc_info()
-        lines = traceback.format_exception(etype, evalue, tb)
-        # hide the runner's own frames
-        lines = [l for l in lines if "__spellbook_run" not in l and 'File "<exec>"' not in l]
-        error = "".join(lines)
-    finally:
-        sys.stdout, sys.stderr = old_out, old_err
-    out = buf.getvalue()
-    passed, message = None, ""
-    if check is not None and error is None:
-        ns["__out__"] = out
-        try:
-            exec(compile(check, "<check>", "exec"), ns)
-            passed = True
-        except AssertionError as e:
-            passed, message = False, str(e) or "Not quite yet."
-        except Exception as e:
-            passed, message = False, f"{type(e).__name__}: {e}"
-    elif check is not None:
-        passed = False
-    return {"out": out, "error": error, "passed": passed, "message": message}
-`);
+      pyodide.FS.writeFile("/home/pyodide/runner.py", await source.then((r) => r.text()));
+      await pyodide.runPythonAsync("import os, runner; os.environ['MPLBACKEND'] = 'Agg'");
     })();
   }
   return ready;
 }
 
 self.onmessage = async (e) => {
-  const { id, type, code, check, packages } = e.data;
+  const { id, type, code, check, packages, files } = e.data;
   try {
     await boot();
     if (type === "warmup") {
@@ -65,11 +33,11 @@ self.onmessage = async (e) => {
     } else {
       await pyodide.loadPackagesFromImports(code);
     }
-    const fn = pyodide.globals.get("__spellbook_run");
-    const res = fn(code, check ?? null);
+    const run = pyodide.pyimport("runner").run;
+    const given = pyodide.toPy(files || {});
+    const res = run(code, check ?? undefined, given);
     const result = res.toJs({ dict_converter: Object.fromEntries });
-    res.destroy();
-    fn.destroy();
+    for (const proxy of [res, given, run]) proxy.destroy();
     self.postMessage({ id, ok: true, result });
   } catch (err) {
     self.postMessage({ id, ok: false, error: String(err && err.message ? err.message : err) });

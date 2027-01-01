@@ -34,7 +34,7 @@
     let readyPromise = null;
 
     function start() {
-      worker = new Worker("js/py-worker.js");
+      worker = new Worker("js/py-worker.js?v=2");
       worker.onmessage = (e) => {
         const p = pending.get(e.data.id);
         if (!p) return;
@@ -71,10 +71,10 @@
       setPyStatus("loading", "Re-summoning Python…");
       start();
     }
-    async function run(code, check, packages) {
+    async function run(code, check, packages, files) {
       try { await readyPromise; } catch { throw new Error("Python couldn't load. Check your internet connection and reload the page."); }
       const heavy = (packages && packages.length) || /\bimport\b/.test(code);
-      const res = await call({ type: "run", code, check, packages }, heavy ? 90000 : 10000);
+      const res = await call({ type: "run", code, check, packages, files }, heavy ? 90000 : 10000);
       return res.result;
     }
     start();
@@ -173,6 +173,7 @@
         <div class="lesson-body">${l.lesson}</div>
         <div class="task"><b>Your task:</b> ${esc(l.task)}</div>
       </div>
+      ${Object.entries(l.files || {}).map(([name, text]) => `<details class="file"><summary>${esc(name)} <span class="muted">${text.trim().split("\n").length - 1} rows, tap to read</span></summary><pre>${esc(text)}</pre></details>`).join("")}
       <div class="editor-wrap">
         <textarea id="code" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your spell (Python code)">${esc(code)}</textarea>
       </div>
@@ -233,7 +234,7 @@
     $("#out").textContent = "";
     let res;
     try {
-      res = await py.run(code, l.check, l.packages);
+      res = await py.run(code, l.check, l.packages, l.files);
     } catch (err) {
       btn.disabled = false;
       swapText(label, "Cast");
@@ -275,7 +276,7 @@
       state.misses[l.id] = (state.misses[l.id] || 0) + 1;
       save();
       if (state.misses[l.id] >= (l.reveal_after || REVEAL_AFTER)) $("#reveal").classList.remove("hidden");
-      showFail(res.error ? "The spell backfired. Read the last line of the red text: it says what went wrong." : res.message);
+      showFail(res.error ? res.help : res.message);
     }
   }
 
@@ -288,6 +289,13 @@
 
   // ---------------- editor niceties ----------------
   function wireEditor(ta, onRun) {
+    // phone keyboards type curly quotes, which Python can't read
+    ta.addEventListener("input", () => {
+      if (!/[\u201C\u201D\u2018\u2019\u00A0]/.test(ta.value)) return;
+      const at = ta.selectionStart;
+      ta.value = ta.value.replace(/[\u201C\u201D]/g, '"').replace(/[\u2018\u2019]/g, "'").replace(/\u00A0/g, " ");
+      ta.setSelectionRange(at, at);
+    });
     ta.addEventListener("keydown", (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); onRun(); return; }
       if (e.key === "Tab" && !e.shiftKey) {
@@ -347,7 +355,8 @@
       btn.disabled = true; swapText(label, "Casting…"); out.textContent = "";
       try {
         const res = await py.run(ta.value, null, []);
-        out.innerHTML = esc(res.out || "") + (res.error ? `<span class="err">${esc(res.error)}</span>` : "");
+        out.innerHTML = esc(res.out || "") + (res.error ? `<span class="err">${esc(res.error)}\n${esc(res.help)}</span>` : "");
+        for (const src of res.figures) out.append(Object.assign(new Image(), { src, alt: "Your figure" }));
       } catch (err) {
         out.innerHTML = `<span class="err">${esc(err.message === "TIMEOUT" ? "Stopped: the spell ran longer than allowed." : err.message)}</span>`;
       }
