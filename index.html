@@ -10,16 +10,16 @@
 </head>
 <body>
   <header class="topbar">
-    <button class="menu-btn" id="menuBtn" aria-label="Open lessons">☰</button>
+    <button class="menu-btn" id="menuBtn" aria-label="Open lessons" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
     <div class="brand">
       <span class="brand-mark">✦</span>
       <span class="brand-name">Spellbook</span>
       <span class="brand-sub">Python for the lab</span>
     </div>
     <nav class="tabs" aria-label="Views">
-      <button class="tab active" data-view="learn">Lessons</button>
-      <button class="tab" data-view="book">My spells</button>
-      <button class="tab" data-view="sandbox">Sandbox</button>
+      <button class="tab active" data-view="learn" aria-pressed="true">Lessons</button>
+      <button class="tab" data-view="book" aria-pressed="false">My spells</button>
+      <button class="tab" data-view="sandbox" aria-pressed="false">Sandbox</button>
     </nav>
     <div class="stats">
       <span class="rank" id="rank">Apprentice</span>
@@ -56,7 +56,7 @@
         <h1 class="view-title">Sandbox</h1>
         <p class="muted">Free casting. Anything Python can do runs here, including <code>import numpy</code>.</p>
         <div class="editor-wrap">
-          <textarea id="sandboxCode" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off">import numpy as np
+          <textarea id="sandboxCode" class="editor" aria-label="Sandbox (Python code)" spellcheck="false" autocapitalize="off" autocomplete="off">import numpy as np
 
 signal = np.sin(np.linspace(0, 2 * np.pi, 8))
 print(signal.round(2))
